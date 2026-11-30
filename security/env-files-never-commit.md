@@ -1,13 +1,27 @@
-# .env files — never commit
+# Local Environment Files: Keep Secrets Out of Git
 
-**Category:** [Security index](README.md)
+Environment files are convenient for local development, but they can contain credentials. Treat them as local secret stores only when the project and organization's policy permits it; use an approved secret manager for shared or production workloads.
 
-```bash
-## .gitignore must include:
+## Safe pattern
+
+1. Add private environment files to `.gitignore`.
+2. Commit an `.env.example` containing variable names and harmless placeholders only.
+3. Document how developers obtain values from the approved secret store.
+4. Load values at runtime; do not print them, commit them, or bake them into a container image.
+5. If a credential was exposed, revoke/rotate it and investigate usage. Removing a line from the latest commit is not sufficient.
+
+Example ignore rules:
+
+```gitignore
 .env
-.env.local
-.env.*.local
-*.pem
-*.key
-credentials.json
+.env.*
+!.env.example
 ```
+
+Inspect existing ignore rules before adding patterns. Some frameworks use specific non-secret `.env` files; the example file should never contain a working credential.
+
+## Platform notes
+
+Use the platform or team's approved local secret storage on macOS, Windows, and Linux. Shell environment variables are inherited by child processes and may be exposed through logs, crash reports, or process inspection; do not export long-lived credentials globally.
+
+For CI/CD, use protected repository/environment secrets or a cloud secret manager. See [GitHub Secrets](github-secrets-ci-cd.md), [Vault](hashicorp-vault-production-secrets.md), and the [setup index](../setup/README.md).

@@ -261,4 +261,4 @@ echo -e "${BOLD}╔════════════════════�
 echo -e "${BOLD}║  Installation Complete               ║${NC}"
 echo -e "${BOLD}╚══════════════════════════════════════╝${NC}"
 echo ""
-echo "Verify with: bash ../../scripts/check-env.sh"
+echo "From the repository root, verify with: bash languages/scripts/check-env.sh"

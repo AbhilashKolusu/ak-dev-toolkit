@@ -20,16 +20,18 @@ Updated: November 2026
 
 | Guide | Contents |
 |---|---|
-| [Next.js (App Router)](next-js-app-router.md) | Setup notes and examples. |
-| [React 19](react-19.md) | Setup notes and examples. |
-| [Vue 3](vue-3.md) | Setup notes and examples. |
-| [Svelte 5 + SvelteKit](svelte-5-plus-sveltekit.md) | Setup notes and examples. |
-| [Astro](astro.md) | Setup notes and examples. |
-| [Angular](angular.md) | Setup notes and examples. |
-| [Solid.js](solid-js.md) | Setup notes and examples. |
+| [Next.js (App Router)](next-js-app-router.md) | React applications with routing, server rendering, and full-stack features. |
+| [React 19](react-19.md) | Component-based web UIs with a broad library and hosting ecosystem. |
+| [Vue 3](vue-3.md) | Progressive UI development, from embedded components to full applications. |
+| [Svelte 5 + SvelteKit](svelte-5-plus-sveltekit.md) | Compiled UI components and a full-stack route/build framework. |
+| [Astro](astro.md) | Content-focused sites with interactive islands when needed. |
+| [Angular](angular.md) | Opinionated TypeScript applications with integrated routing and forms. |
+| [Solid.js](solid-js.md) | Fine-grained reactive interfaces and performance-sensitive web UIs. |
 | [HTMX](htmx.md) | Server-driven HTML interactions with minimal client JavaScript. |
 | [Alpine.js](alpine-js.md) | Lightweight declarative interactions in HTML. |
 | [Qwik](qwik.md) | Resumable web applications and lazy-loaded execution. |
 | [Lit](lit.md) | Standards-based Web Components. |
-| [Vite (Build Tool)](vite-build-tool.md) | Setup notes and examples. |
-| [State Management](state-management.md) | Setup notes and examples. |
+| [Vite (Build Tool)](vite-build-tool.md) | Fast local development and production builds for modern web projects. |
+| [State Management](state-management.md) | Select local, shared, server, and URL state patterns by application need. |
+
+These projects typically share the Node package ecosystem, but their server runtimes and deployment targets differ. See [Package Management and Toolchains](../../docs/package-management-and-toolchains.md) and [Development Platforms](../../docs/platforms-and-workflows.md).

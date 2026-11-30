@@ -1,86 +1,52 @@
-# AI Agents for DevOps Automation
+# AI Agents for Developer and Operations Workflows
 
-> LLM-powered agents that automate repetitive DevOps, SRE, and engineering workflows.
+This folder contains prototype code examples for connecting an LLM to repository or operations workflows. They are learning material, not a production-ready agent service.
 
-## Why AI Agents in DevOps?
+## Common use cases
 
-Modern DevOps teams spend 40%+ of their time on repetitive tasks: reviewing PRs, triaging incidents, writing runbooks, analyzing logs. AI agents (powered by Claude, GPT-4o, or local models via Ollama) can handle these autonomously, reducing toil and accelerating delivery.
+- Summarize pull requests or incidents to help a human reviewer.
+- Draft runbook steps or change summaries from approved context.
+- Compare model output quality, latency, and cost using a fixed evaluation set.
+
+Use read-only access by default. Require human approval for code changes, infrastructure changes, incident actions, releases, and any operation that can affect users or production systems.
+
+## Files actually present
+
+| File | Purpose |
+|---|---|
+| [agents/devops_crew.py](agents/devops_crew.py) | CrewAI-based workflow example. |
+| [scripts/incident_responder.py](scripts/incident_responder.py) | Incident-response example. Review its actions and integrations before execution. |
+| [scripts/llm_code_reviewer.py](scripts/llm_code_reviewer.py) | Pull-request review example. |
+| [configs/agent_config.yaml](configs/agent_config.yaml) | Example agent configuration; do not put credentials in this file. |
+
+There is no checked-in package manifest or lockfile for this folder. Before running or extending an example, inspect its imports, create an isolated Python environment, and record pinned dependencies in a project manifest. See [Python setup](../../setup/python/README.md) and [Package Management and Toolchains](../../docs/package-management-and-toolchains.md).
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────┐
-│             Trigger Layer               │
-│  (GitHub Webhook / Cron / Slack / CLI)  │
-└──────────────┬──────────────────────────┘
-               │
-┌──────────────▼──────────────────────────┐
-│            Agent Orchestrator           │
-│   (CrewAI / LangGraph / Claude SDK)     │
-└──────────────┬──────────────────────────┘
-               │
-     ┌─────────┴──────────┐
-     │                    │
-┌────▼─────┐     ┌────────▼───────┐
-│  Tools   │     │  LLM Backend   │
-│ (GitHub  │     │ (Claude 4.6 /  │
-│  Jira    │     │  Ollama local) │
-│  Slack   │     └────────────────┘
-│  K8s)    │
-└──────────┘
+```mermaid
+flowchart LR
+    Trigger[Approved event] --> Context[Minimum required context]
+    Context --> Agent[Model + bounded workflow]
+    Agent --> Draft[Proposed result]
+    Draft --> Review[Human review and tests]
+    Review -->|Approved| Action[Explicitly authorized action]
+    Review -->|Rejected| Stop[Stop and record outcome]
+    Agent --> Trace[Evaluation · privacy · cost logs]
 ```
 
-## Modules
+## Platform and package considerations
 
-| Script | Purpose | Trigger |
-|--------|---------|---------|
-| `scripts/llm_code_reviewer.py` | AI code review on PRs | GitHub webhook |
-| `scripts/incident_responder.py` | Auto triage + runbook generation | PagerDuty / Alertmanager |
-| `scripts/pr_summarizer.py` | Slack summary of merged PRs | GitHub merge event |
-| `scripts/log_analyzer_ai.py` | Root cause analysis from logs | Cron / alert |
-| `scripts/infra_advisor.py` | Review Terraform plans for risks | CI pipeline |
-| `agents/devops_crew.py` | Full CrewAI DevOps team | CLI / API |
-| `agents/sre_agent.py` | Autonomous SRE agent | Event-driven |
+- Hosted model APIs need a supported network connection and a secret manager; local inference depends on the operating system, available memory, and accelerator support.
+- Keep provider SDKs, agent frameworks, and tool integrations as project-local dependencies. Pin versions and check framework/provider compatibility.
+- Do not pass broad repository, cloud, or shell permissions to an agent by default.
+- Do not place API keys or personal access tokens in source, YAML, logs, or prompts. Use approved environment/secret injection.
+- Treat model output as untrusted input. Validate generated changes and test the actual workflow before enabling integrations.
 
-## Quick Start
+GitHub's 2026 Octoverse reports growth in agent-assisted pull requests. That trend makes review, least privilege, evaluation, and traceability more important—not optional.
 
-```bash
-# Install dependencies
-pip install anthropic crewai langchain-anthropic python-dotenv requests
+For framework comparisons, see [AI Agent Frameworks](../../frameworks/ai-ml/agent-frameworks/README.md), [AI Tools](../ai/README.md), and [LLM-Ops](../llm-ops/README.md).
 
-# Set API keys
-export ANTHROPIC_API_KEY="sk-ant-..."
-export GITHUB_TOKEN="ghp_..."
-export SLACK_WEBHOOK_URL="https://hooks.slack.com/..."
+## Sources
 
-# Run code reviewer on a PR
-python scripts/llm_code_reviewer.py --repo owner/repo --pr 42
-
-# Run incident responder
-python scripts/incident_responder.py --alert "High CPU on prod-api-01"
-
-# Launch full DevOps crew
-python agents/devops_crew.py --task "Analyze last 24h of production incidents"
-```
-
-## Model Selection Guide
-
-| Task | Recommended Model | Why |
-|------|------------------|-----|
-| Code review | `claude-sonnet-4-6` | Deep code understanding |
-| Incident triage | `claude-opus-4-6` | Complex reasoning |
-| Log summarization | `claude-haiku-4-5` | Fast, cost-efficient |
-| Local/private | `ollama: qwen2.5-coder` | No data leaves machine |
-| Long context logs | `claude-sonnet-4-6` | 200k context window |
-
-## Configuration
-
-See `configs/agent_config.yaml` for full configuration options including model selection, tool permissions, notification targets, and rate limiting.
-
-## Real-World Use Cases
-
-1. **Auto PR Review** — Agent reviews code for security issues, performance, and best practices before human review
-2. **Incident Runbooks** — When an alert fires, agent generates a step-by-step runbook based on past incidents
-3. **Release Notes** — Auto-generates changelog from merged PRs and commits
-4. **Cost Anomaly Detection** — Agent monitors cloud spend and notifies when anomalies detected
-5. **Dependency Updates** — Agent evaluates Dependabot PRs and auto-merges safe ones
+- [GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/)
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)

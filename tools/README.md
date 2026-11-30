@@ -42,3 +42,5 @@ flowchart LR
 ## Keep this index useful
 
 Record the purpose, supported platform, installation source, and official documentation for any new tool. Keep version pins in project manifests rather than in a generic catalog, and review fast-changing products periodically.
+
+For package-manager boundaries and cross-platform installation, see [Package Management and Toolchains](../docs/package-management-and-toolchains.md). For current adoption evidence and how to interpret it, see [Technology Trends](../docs/technology-trends-2026.md).

@@ -17,10 +17,12 @@ Use the test runner recommended by the framework and keep tests close to observa
 
 | Guide | Contents |
 |---|---|
-| [Vitest (Recommended for Vite/Next.js projects)](vitest-recommended-for-vite-next-js-projects.md) | Setup notes and examples. |
-| [Playwright — E2E Testing](playwright-e2e-testing.md) | Setup notes and examples. |
-| [Cypress](cypress.md) | Setup notes and examples. |
-| [pytest](pytest.md) | Setup notes and examples. |
-| [Jest](jest.md) | Setup notes and examples. |
-| [Testing Library](testing-library.md) | Setup notes and examples. |
-| [Testing Best Practices](testing-best-practices.md) | Setup notes and examples. |
+| [Vitest (Recommended for Vite/Next.js projects)](vitest-recommended-for-vite-next-js-projects.md) | Fast unit and component testing for modern JavaScript/TypeScript projects. |
+| [Playwright — E2E Testing](playwright-e2e-testing.md) | Browser journeys across supported browser engines and operating systems. |
+| [Cypress](cypress.md) | Interactive browser testing and debugging for web applications. |
+| [pytest](pytest.md) | Python unit, integration, and fixture-driven testing. |
+| [Jest](jest.md) | Established JavaScript testing for projects already using its ecosystem. |
+| [Testing Library](testing-library.md) | Test UI through user-visible roles and interactions. |
+| [Testing Best Practices](testing-best-practices.md) | Layer tests by risk, feedback speed, and observable behavior. |
+
+Install test runners as project development dependencies and keep the lockfile committed; see [Package Management and Toolchains](../../docs/package-management-and-toolchains.md).

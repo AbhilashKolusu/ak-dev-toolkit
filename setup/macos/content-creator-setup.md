@@ -141,4 +141,4 @@ Install popular fonts for design and content creation:
 ## Conclusion
 
 Setting up these additional tools and configurations will further enhance your macOS environment for content creation, making it more robust and efficient. Customize based on your specific requirements and preferences.
-```` ▋
+ ▋

@@ -2,6 +2,14 @@
 
 This page uses Mermaid, which GitHub renders directly in Markdown. The diagrams describe the toolkit and recommended workflows; they are intentionally technology-neutral so they remain useful as versions change.
 
+## Cross-cutting guides
+
+| Guide | What it explains |
+|---|---|
+| [Development Platforms and Workflows](platforms-and-workflows.md) | How host OS, target platform, runtimes, containers, and cloud services fit together. |
+| [Package Management and Toolchains](package-management-and-toolchains.md) | OS package managers, runtime managers, language package ecosystems, manifests, and lockfiles. |
+| [Technology Trends and How to Read Them](technology-trends-2026.md) | Dated adoption signals with caveats and primary sources. |
+
 ## 1. Repository navigation
 
 ```mermaid

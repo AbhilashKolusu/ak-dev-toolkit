@@ -18,13 +18,14 @@ Updated: November 2026
 
 | Guide | Contents |
 |---|---|
-| [PyTorch](pytorch.md) | Setup notes and examples. |
-| [Hugging Face Transformers](hugging-face-transformers.md) | Setup notes and examples. |
-| [LangChain](langchain.md) | Setup notes and examples. |
-| [LlamaIndex](llamaindex.md) | Setup notes and examples. |
-| [scikit-learn](scikit-learn.md) | Setup notes and examples. |
-| [MLflow (Experiment Tracking)](mlflow-experiment-tracking.md) | Setup notes and examples. |
-| [Weights & Biases (W&B)](weights-and-biases-w-and-b.md) | Setup notes and examples. |
-| [ML and AI stack by task](ml-and-ai-stack-by-task.md) | Setup notes and examples. |
+| [PyTorch](pytorch.md) | Train and serve neural networks; verify accelerator and driver compatibility. |
+| [Hugging Face Transformers](hugging-face-transformers.md) | Use pretrained transformer models, tokenizers, and datasets. |
+| [LangChain](langchain.md) | Compose model calls and integrations when the abstraction fits the application. |
+| [LlamaIndex](llamaindex.md) | Connect data sources to retrieval and knowledge applications. |
+| [scikit-learn](scikit-learn.md) | Classical machine learning, preprocessing, and model evaluation. |
+| [MLflow (Experiment Tracking)](mlflow-experiment-tracking.md) | Track experiments, artifacts, and model lifecycle metadata. |
+| [Weights & Biases (W&B)](weights-and-biases-w-and-b.md) | Collaborate on experiment tracking and model-development workflows. |
+| [ML and AI stack by task](ml-and-ai-stack-by-task.md) | Select libraries by data, training, inference, evaluation, and serving needs. |
 
 Agent framework details are split into individual files in [agent-frameworks/README.md](agent-frameworks/README.md).
+Python package and environment choices are summarized in [Package Management and Toolchains](../../docs/package-management-and-toolchains.md). Check model licenses, hardware requirements, and data-processing terms before deployment.

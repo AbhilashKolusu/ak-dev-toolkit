@@ -20,12 +20,14 @@ For a new React full-stack application, check the current React Router framework
 
 | Guide | Contents |
 |---|---|
-| [T3 Stack — Most Popular TypeScript Full-Stack](t3-stack-most-popular-typescript-full-stack.md) | Setup notes and examples. |
-| [Remix](remix.md) | Setup notes and examples. |
+| [T3 Stack](t3-stack-typescript-full-stack.md) | TypeScript-first stack combining web UI, API contracts, database access, and validation. |
+| [Remix](remix.md) | React routing and server-rendered applications; check current React Router framework guidance. |
 | [TanStack Start](tanstack-start.md) | Full-stack React apps using TanStack Router. |
-| [SvelteKit](sveltekit.md) | Setup notes and examples. |
-| [Nuxt 3](nuxt-3.md) | Setup notes and examples. |
-| [RedwoodJS](redwoodjs.md) | Setup notes and examples. |
-| [Backend for Frontend (BFF) with tRPC](backend-for-frontend-bff-with-trpc.md) | Setup notes and examples. |
-| [Monorepo Setup (Turborepo)](monorepo-setup-turborepo.md) | Setup notes and examples. |
-| [Deployment Platforms](deployment-platforms.md) | Setup notes and examples. |
+| [SvelteKit](sveltekit.md) | Svelte-based full-stack sites, forms, and server routes. |
+| [Nuxt 3](nuxt-3.md) | Vue-based server-rendered, static, and full-stack applications. |
+| [RedwoodJS](redwoodjs.md) | Opinionated full-stack React and GraphQL applications. |
+| [Backend for Frontend (BFF) with tRPC](backend-for-frontend-bff-with-trpc.md) | Type-safe communication between TypeScript clients and services. |
+| [Monorepo Setup (Turborepo)](monorepo-setup-turborepo.md) | Cache and coordinate builds across related packages and applications. |
+| [Deployment Platforms](deployment-platforms.md) | Compare hosting options by runtime, build model, region, and operations. |
+
+Full-stack projects commonly share package manifests across UI and server code. Keep server secrets, browser bundles, and deployment configuration distinct; see [package management](../../docs/package-management-and-toolchains.md).

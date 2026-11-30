@@ -8,14 +8,16 @@
 
 | Guide | Contents |
 |---|---|
-| [DevSecOps Maturity Model](devsecops-maturity-model.md) | Defensive delivery practices and tool guidance. |
-| [Pipeline Security Gates](pipeline-security-gates.md) | Defensive delivery practices and tool guidance. |
-| [Supply Chain Security](supply-chain-security.md) | Defensive delivery practices and tool guidance. |
-| [Sign Images with Cosign (Sigstore)](sign-images-with-cosign-sigstore.md) | Defensive delivery practices and tool guidance. |
-| [Container Security](container-security.md) | Defensive delivery practices and tool guidance. |
-| [Hadolint — Dockerfile Best Practices](hadolint-dockerfile-best-practices.md) | Defensive delivery practices and tool guidance. |
-| [SAST — Static Analysis](sast-static-analysis.md) | Defensive delivery practices and tool guidance. |
-| [Secret Scanning](secret-scanning.md) | Defensive delivery practices and tool guidance. |
-| [Kubernetes Security](kubernetes-security.md) | Defensive delivery practices and tool guidance. |
-| [IaC Security](iac-security.md) | Defensive delivery practices and tool guidance. |
-| [Scripts](scripts.md) | Defensive delivery practices and tool guidance. |
+| [DevSecOps Maturity Model](devsecops-maturity-model.md) | Assess delivery controls and prioritize improvements by risk and capacity. |
+| [Pipeline Security Gates](pipeline-security-gates.md) | Add proportionate, reviewable checks to CI/CD workflows. |
+| [Supply Chain Security](supply-chain-security.md) | Improve dependency provenance, artifact integrity, and release confidence. |
+| [Sign Images with Cosign (Sigstore)](sign-images-with-cosign-sigstore.md) | Sign and verify container artifacts in a controlled release process. |
+| [Container Security](container-security.md) | Reduce image and runtime risk before deployment. |
+| [Hadolint — Dockerfile Best Practices](hadolint-dockerfile-best-practices.md) | Lint Dockerfiles for maintainability and common configuration problems. |
+| [SAST — Static Analysis](sast-static-analysis.md) | Find code patterns for review before changes reach production. |
+| [Secret Scanning](secret-scanning.md) | Detect exposed credentials and follow a safe rotation/response process. |
+| [Kubernetes Security](kubernetes-security.md) | Apply identity, workload, network, and configuration controls to clusters. |
+| [IaC Security](iac-security.md) | Review infrastructure definitions before they create cloud resources. |
+| [Scripts](scripts.md) | Defensive pipeline helpers; review permissions and scope before running. |
+
+Install scanners as CI tools or project development dependencies according to their official instructions. Keep findings actionable, assign ownership, and avoid treating a scanner's output as a complete security assessment.

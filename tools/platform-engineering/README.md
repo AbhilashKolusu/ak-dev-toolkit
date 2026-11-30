@@ -1,18 +1,21 @@
 # Platform Engineering
 
-> Build Internal Developer Platforms (IDPs) that give developers golden paths to production.
+> Build Internal Developer Platforms (IDPs) that give developers supported, discoverable routes from source to production.
 
 ## Individual guides
 
 | Guide | Contents |
 |---|---|
-| [What is Platform Engineering?](what-is-platform-engineering.md) | Platform engineering concepts and implementation notes. |
-| [Key Concepts](key-concepts.md) | Platform engineering concepts and implementation notes. |
-| [Modules](modules.md) | Platform engineering concepts and implementation notes. |
-| [Quick Start: Backstage](backstage.md) | Platform engineering concepts and implementation notes. |
-| [Quick Start: Port (Modern IDP)](port.md) | Platform engineering concepts and implementation notes. |
-| [Service Scorecards](service-scorecards.md) | Platform engineering concepts and implementation notes. |
-| [Golden Path: New Microservice](golden-path-new-microservice.md) | Platform engineering concepts and implementation notes. |
-| [Platform Metrics (DORA Metrics)](platform-metrics-dora-metrics.md) | Platform engineering concepts and implementation notes. |
-| [Real-World Use Cases](real-world-use-cases.md) | Platform engineering concepts and implementation notes. |
-| [Further Reading](further-reading.md) | Platform engineering concepts and implementation notes. |
+| [What is Platform Engineering?](what-is-platform-engineering.md) | Mission, boundaries, and when an internal platform is worth building. |
+| [Key Concepts](key-concepts.md) | Self-service, paved paths, platform products, and developer experience. |
+| [Modules](modules.md) | Common platform capabilities and the tools that provide them. |
+| [Quick Start: Backstage](backstage.md) | Open-source service catalog and developer portal concepts. |
+| [Quick Start: Port (Modern IDP)](port.md) | Managed developer portal and service catalog workflows. |
+| [Service Scorecards](service-scorecards.md) | Track service ownership and operational readiness with actionable criteria. |
+| [Golden Path: New Microservice](golden-path-new-microservice.md) | Template a service with repeatable build, security, and deployment defaults. |
+| [Platform Metrics (DORA Metrics)](platform-metrics-dora-metrics.md) | Measure delivery and reliability outcomes with context. |
+| [Real-World Use Cases](real-world-use-cases.md) | Identify platform opportunities in recurring team workflows. |
+| [Further Reading](further-reading.md) | External references and additional platform-engineering resources. |
+| [Golden Paths](golden-paths/README.md) | Connect templates, package manifests, CI, deployment, and feedback. |
+
+These platforms are most useful in organizations where many teams repeat the same delivery and compliance work. Start with a measured developer pain point; do not build a portal without a maintained platform product behind it.

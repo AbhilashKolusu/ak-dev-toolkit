@@ -5,6 +5,8 @@ Updated: November 2026.
 
 > **Fast-moving field:** Product features, model names, SDKs, pricing, and CLI commands change frequently. Treat model IDs and commands below as examples; verify current vendor docs and release notes before use. Never paste production credentials into prompts, source files, or shared settings.
 
+Keep SDKs and agent libraries as project-local dependencies, and pin them in the project manifest/lockfile. Local inference runtimes, editor extensions, and hosted model APIs are separate installation and privacy decisions. See [Package Management and Toolchains](../../docs/package-management-and-toolchains.md), [Development Platforms](../../docs/platforms-and-workflows.md), and [2026 trend sources](../../docs/technology-trends-2026.md).
+
 ## Current landscape
 
 | Need | Examples to evaluate | Check before adopting |

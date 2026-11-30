@@ -65,6 +65,10 @@ flowchart LR
 - Consider Go or Rust for systems, infrastructure, and performance-sensitive services; account for their distinct learning and build costs.
 - Use a framework's supported defaults and official scaffolder instead of assembling plugins from old snippets.
 - Treat AI-generated code as untrusted until reviewed, tested, and checked for security and licensing requirements.
+- Use the project's own manifest and lockfile. Host package managers install toolchains; they do not replace application dependency management.
+- Compare framework maturity, supported platforms, deployment targets, package ecosystem, and team skills before treating a trend as a reason to adopt.
+
+For cross-platform installs and package relationships, see [Package Management and Toolchains](../docs/package-management-and-toolchains.md) and [Development Platforms](../docs/platforms-and-workflows.md).
 
 ## Existing guides
 
@@ -77,11 +81,11 @@ flowchart LR
 - [Testing](testing/README.md)
 - [Databases and ORMs](databases/README.md)
 
-## Research notes
+## 2026 research notes
 
-The GitHub Octoverse 2025 reported TypeScript as the most-used language on GitHub in August 2025. The Stack Overflow 2025 survey reported increased Python adoption and strong developer interest in `uv`. These datasets reflect their respective populations and methods; use them as signals, not universal rankings.
+The Stack Overflow 2026 survey reports broad use of JavaScript, Python, TypeScript, and PostgreSQL among respondents. GitHub's 2026 Octoverse reports growth in agent-assisted development. Neither source ranks frameworks or proves that a specific stack is best for a project. Use these as learning signals, then validate maintainership, support, platform fit, and package compatibility.
 
-- [GitHub Octoverse 2025](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/)
-- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology/)
+- [GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/)
 - [Official TypeScript docs](https://www.typescriptlang.org/docs/)
 - [Python releases](https://www.python.org/downloads/)

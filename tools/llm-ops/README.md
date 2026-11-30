@@ -1,231 +1,64 @@
-# LLM-Ops — Managing LLMs in Production
+# LLM-Ops: Operating Model-Powered Applications
 
-> Tools and patterns for deploying, monitoring, evaluating, and optimizing LLMs in production systems.
+LLM-Ops covers the application lifecycle around language models: provider or local serving, prompt and dependency versions, evaluation, tracing, privacy, reliability, and cost.
 
-## What is LLM-Ops?
+## Common use cases
 
-LLM-Ops extends MLOps principles to large language models. It covers:
-- **Model serving** — Efficiently serve models with low latency
-- **Prompt management** — Version, test, and deploy prompts like code
-- **Evaluation** — Automated testing of LLM outputs for quality/safety
-- **Observability** — Trace every LLM call, monitor costs, detect degradation
-- **Fine-tuning** — Customize models on your domain data
-- **RAG pipelines** — Build and maintain retrieval-augmented generation systems
+- Compare candidate models against representative tasks before choosing one.
+- Trace model and tool calls to diagnose quality, latency, and cost.
+- Evaluate retrieval, prompts, and output formats against a versioned test set.
+- Operate a local or hosted model behind an application boundary.
+- Route requests through a gateway when policy, budgets, or provider choice justify the added component.
 
-## Architecture
+## Lifecycle
 
 ```mermaid
-flowchart TB
-    User[User or application] --> App[Application / agent workflow]
-    App --> Guard[Policy, validation, and tool permissions]
-    Guard --> Gateway[Optional model gateway / router]
-    Gateway --> Hosted[Hosted model API]
-    Gateway --> Local[Local inference runtime]
-    Hosted --> App
-    Local --> App
-    App --> Tools[Approved external tools]
-    Tools --> App
-    App --> Validate[Output validation and safety checks]
-    Validate --> User
-    App --> Telemetry[Tracing · evaluation · cost · latency]
-    Gateway --> Telemetry
-    Tools --> Telemetry
+flowchart LR
+    Requirement[Task + risk requirements] --> Choose[Hosted or local model]
+    Choose --> App[Application integration]
+    App --> Eval[Quality and safety evaluation]
+    Eval --> Release[Reviewed release]
+    Release --> Observe[Trace · latency · cost]
+    Observe --> Improve[Versioned improvement]
+    Improve --> Eval
 ```
 
-Keep the gateway optional: a single provider SDK may be simpler for a small application. Add a gateway when routing, budgets, policy, or provider abstraction has measurable value.
+## Tool categories
 
-## Tools Coverage
+| Concern | Examples to evaluate | Decision factors |
+|---|---|---|
+| Provider SDKs and model APIs | OpenAI, Anthropic, Google, and other providers | Data location, retention, model availability, rate limits, cost, and API compatibility |
+| Local inference | Ollama, llama.cpp, vLLM, LM Studio | Hardware support, model license, throughput, memory, and platform compatibility |
+| Model gateways | LiteLLM and managed routing services | Add only when routing, budgets, audit, or provider portability is needed |
+| Retrieval and data | LlamaIndex, LangChain, vector stores, PostgreSQL extensions | Retrieval quality, source permissions, freshness, and evaluation |
+| Tracing and evaluation | Langfuse, LangSmith, MLflow, Promptfoo | Data retention, sensitive prompt handling, reproducibility, and vendor lock-in |
 
-| Category | Tools |
-|----------|-------|
-| **LLM Gateway** | LiteLLM, Portkey, OpenRouter |
-| **Prompt Management** | Langfuse, PromptLayer, LangChain Hub |
-| **Observability** | LangSmith, Langfuse, Helicone, OpenLLMetry |
-| **Local Inference** | Ollama, vLLM, llama.cpp, LM Studio |
-| **RAG** | Chroma, Qdrant, pgvector, LlamaIndex |
-| **Evaluation** | RAGAS, TruLens, DeepEval, PromptBench |
-| **Fine-tuning** | Hugging Face PEFT / TRL, Unsloth, Axolotl |
-| **Vector Search** | Pinecone, Weaviate, Milvus |
+See the individual guides under [AI Tools](../ai/README.md) and [AI/ML frameworks](../../frameworks/ai-ml/README.md).
 
-## Quick Start
+## Packages, platforms, and repository contents
 
-### 1. LiteLLM Gateway (Route between any LLM)
+Install SDKs and evaluation libraries as project-local dependencies using the language package manager; record versions in the manifest and lockfile. A model service or inference runtime is a separate tool and may be installed through an OS package manager, vendor installer, or container. Keep those layers distinct; see [Package Management and Toolchains](../../docs/package-management-and-toolchains.md).
 
-```bash
-# Install
-pip install litellm
+The only checked-in script in this folder is [scripts/model_benchmark.py](scripts/model_benchmark.py). Other sample pipeline scripts, prompt folders, datasets, and configuration files mentioned in older notes are not present here; treat them as examples to design, not commands you can run from this repository.
 
-# Start proxy server (replaces all models with one unified API)
-litellm --model claude-sonnet-4-6 --port 8000
+Local model support varies by OS, CPU/GPU/NPU, drivers, memory, and model license. Verify the provider's current hardware matrix and test a small representative workload before investing in a local serving stack.
 
-# Or with config
-litellm --config configs/litellm_config.yaml
+## Safe operating practices
 
-# Now use OpenAI SDK pointing to localhost
-curl http://localhost:8000/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "Hello"}]}'
-```
+- Evaluate correctness and safety on task-specific data before release; do not rely on a single demo prompt.
+- Keep tools and data access narrow, and require human review for external or high-impact actions.
+- Do not send sensitive data to a provider without an approved privacy and retention review.
+- Add timeouts, rate limits, budget limits, and clear behavior for provider failure.
+- Log useful metadata without storing secrets or unnecessary personal data.
+- Treat retrieved documents, tool responses, and model-generated code as untrusted input.
 
-### 2. Langfuse (Prompt observability & tracing)
+## 2026 context
 
-```bash
-# Self-host with Docker
-docker compose up -f configs/langfuse-docker-compose.yaml
+The Stack Overflow 2026 survey reports broad LLM use among respondents, while also reporting security and privacy issues as a significant source of wasted team time. GitHub's 2026 Octoverse reports rapid growth in agent-assisted development. These trends support learning evaluation and governance alongside model APIs; they do not justify unattended production actions.
 
-# Or use cloud: https://cloud.langfuse.com
+## Sources
 
-# Instrument your Python app
-pip install langfuse
-```
-
-```python
-from langfuse.decorators import observe, langfuse_context
-
-@observe()
-def generate_response(prompt: str) -> str:
-    # Every call is automatically traced
-    response = anthropic_client.messages.create(...)
-    return response.content[0].text
-```
-
-### 3. Ollama — Run LLMs Locally
-
-```bash
-# Install
-brew install ollama      # macOS
-curl -fsSL https://ollama.com/install.sh | sh  # Linux
-
-# Pull models
-ollama pull llama3.3:70b         # Meta's best open model
-ollama pull qwen2.5-coder:32b   # Best coding model
-ollama pull phi4:14b             # Microsoft, fast + smart
-ollama pull deepseek-r1:70b     # Best reasoning model
-ollama pull nomic-embed-text    # For RAG embeddings
-
-# Run model
-ollama run qwen2.5-coder:32b
-
-# Use OpenAI-compatible API
-curl http://localhost:11434/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{"model": "qwen2.5-coder:32b", "messages": [{"role": "user", "content": "Write a Python hello world"}]}'
-
-# List running models
-ollama ps
-
-# Model info
-ollama show llama3.3:70b
-```
-
-### 4. vLLM — High-throughput LLM serving
-
-```bash
-# Install (GPU required)
-pip install vllm
-
-# Serve a model
-python -m vllm.entrypoints.openai.api_server \
-  --model Qwen/Qwen2.5-Coder-32B-Instruct \
-  --tensor-parallel-size 2 \
-  --max-model-len 32768 \
-  --port 8000
-
-# Docker
-docker run --runtime nvidia --gpus all \
-  -v ~/.cache/huggingface:/root/.cache/huggingface \
-  -p 8000:8000 \
-  vllm/vllm-openai:latest \
-  --model Qwen/Qwen2.5-Coder-32B-Instruct
-```
-
-### 5. RAG Pipeline with pgvector
-
-```bash
-# Enable pgvector in PostgreSQL
-psql -c "CREATE EXTENSION vector;"
-
-# Install dependencies
-pip install pgvector psycopg2 anthropic
-```
-
-## Scripts
-
-| Script | Description |
-|--------|-------------|
-| `scripts/model_benchmark.py` | Benchmark latency/cost/quality across models |
-| `scripts/prompt_manager.py` | Version and A/B test prompts |
-| `scripts/rag_pipeline.py` | Build a RAG pipeline from documents |
-| `scripts/eval_pipeline.py` | Automated LLM output evaluation |
-| `scripts/cost_tracker.py` | Track and alert on LLM spend |
-
-## Prompt Engineering Best Practices
-
-```python
-# System prompt template for consistent outputs
-SYSTEM_TEMPLATE = """You are {role}.
-
-## Context
-{context}
-
-## Task
-{task}
-
-## Output Format
-{format_instructions}
-
-## Constraints
-- {constraint_1}
-- {constraint_2}
-
-Always {positive_instruction}. Never {negative_instruction}."""
-
-# Use structured outputs (JSON mode)
-message = client.messages.create(
-    model="claude-sonnet-4-6",
-    max_tokens=1024,
-    system="Always respond with valid JSON only.",
-    messages=[{"role": "user", "content": prompt}],
-)
-```
-
-## Cost Optimization
-
-```python
-# Route based on task complexity
-def smart_route(prompt: str, context_length: int) -> str:
-    if context_length > 100000:
-        return "claude-sonnet-4-6"      # Large context
-    elif is_simple_task(prompt):
-        return "claude-haiku-4-5-20251001"  # Fast + cheap
-    elif needs_reasoning(prompt):
-        return "claude-opus-4-6"        # Most capable
-    else:
-        return "claude-sonnet-4-6"      # Default balanced
-```
-
-## Evaluation Framework
-
-```bash
-# Run evals against your prompts
-python scripts/eval_pipeline.py \
-  --prompt prompts/code_reviewer_v2.yaml \
-  --dataset datasets/code_review_test.jsonl \
-  --metrics accuracy,hallucination,latency \
-  --compare-to prompts/code_reviewer_v1.yaml
-```
-
-## Model selection checklist
-
-Model names and capabilities change quickly. Select a model using current provider documentation and a representative evaluation set rather than a static "best model" table.
-
-| Dimension | Questions |
-|----------|-----------|
-| Quality | Does it pass task-specific correctness and safety evaluations? |
-| Latency and throughput | Does it meet p95 latency and concurrency targets? |
-| Cost | What are end-to-end costs, including retries, tools, and context? |
-| Privacy | Where are prompts and outputs processed, retained, and logged? |
-| Portability | Can the app switch models without changing business logic? |
-| Reliability | How are timeouts, rate limits, retries, and degraded modes handled? |
-
-> Examples elsewhere in this guide may contain older model IDs. Verify availability, license, privacy terms, context limits, and hardware requirements before copying a model identifier into a project.
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/)
+- [GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/)
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)

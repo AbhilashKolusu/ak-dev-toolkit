@@ -1,83 +1,34 @@
-# Cybersecurity Tools & Scripts
+# Cybersecurity Learning and Defensive Resources
 
-Production-ready scripts for penetration testing, CTF challenges, security auditing, and defensive hardening.
-Updated: April 2026.
+This area contains experimental scripts and configurations alongside defensive learning references. The code has not been audited as a complete toolkit; do not assume it is safe for production or run it without reviewing its behavior.
 
-> **Legal:** Use only on systems you own or have explicit written authorization to test.
+> **Scope:** Only use security tools on systems you own or have explicit written authorization to assess. Keep learning exercises isolated and disposable. Do not use real credentials, personal data, or third-party targets.
 
----
+## Start safely
 
-## Directory Structure
+1. Begin with the [Security and Compliance](../security/README.md) and [DevSecOps](../tools/devsecops/README.md) guides for application and pipeline defense.
+2. Use the [networking reference](../networking/README.md) for platform concepts and local diagnostics.
+3. Read the [script inventory](scripts/README.md) and [tooling notes](tools/README.md) before inspecting repository utilities.
+4. Review the exact source, dependencies, permissions, and network effects before any authorized lab use. Do not bulk-install or run the scripts.
 
-```
-cybersecurity/
-├── scripts/
-│   ├── recon/          — reconnaissance & enumeration scripts
-│   ├── web/            — web application attack scripts
-│   ├── network/        — network scanning & attack scripts
-│   ├── password/       — cracking & brute force scripts
-│   ├── forensics/      — digital forensics & log analysis
-│   ├── post-exploit/   — privilege escalation & enumeration
-│   ├── defensive/      — hardening & monitoring setup
-│   └── ctf/            — CTF toolkit scripts
-├── tools/
-│   ├── setup/          — tool installation scripts per OS
-│   ├── configs/        — tool configuration files
-│   └── metasploit-rc/  — Metasploit resource scripts
-└── wordlists/          — wordlist management
+## Repository map
+
+```mermaid
+flowchart TD
+    Cyber[Cybersecurity learning resources]
+    Cyber --> Scripts[Experimental script inventory]
+    Cyber --> Tooling[Tooling and configuration notes]
+    Cyber --> Def[Defensive security guidance]
+    Cyber --> Net[Networking concepts]
+    Def --> App[Application and dependency security]
+    Def --> Pipeline[CI/CD and secret handling]
 ```
 
----
+| Area | Purpose | Boundary |
+|---|---|---|
+| [Scripts](scripts/README.md) | High-level inventory of script categories | Inventory only; it is not a runbook or safety review of each script. |
+| [Tools](tools/README.md) | Notes on installer and configuration files | No general installer workflow; use official vendor documentation for an approved use case. |
+| [Security](../security/README.md) | Defensive application, dependency, and secret-management practices | Prefer these guides for routine development work. |
+| [Networking](../networking/README.md) | Platform-aware concepts and local troubleshooting references | Keep diagnostics and packet inspection within authorized scope. |
 
-## Quick Start
-
-```bash
-# Make all scripts executable
-find cybersecurity/scripts -name "*.sh" -exec chmod +x {} \;
-find cybersecurity/tools -name "*.sh" -exec chmod +x {} \;
-
-# Install all tools (choose your OS)
-bash cybersecurity/tools/setup/install_macos.sh
-bash cybersecurity/tools/setup/install_ubuntu.sh
-
-# Run full recon on a target
-bash cybersecurity/scripts/recon/full_recon.sh example.com
-
-# Run web scan
-bash cybersecurity/scripts/web/web_scan.sh https://example.com
-
-# Audit your own system
-bash cybersecurity/scripts/defensive/audit_system.sh
-```
-
----
-
-## Scripts Reference
-
-| Script | Description |
-|---|---|
-| `scripts/recon/full_recon.sh` | Full passive + active recon pipeline |
-| `scripts/recon/subdomain_enum.sh` | Subdomain enumeration (multi-tool) |
-| `scripts/recon/port_scan.sh` | Nmap port scanning with profiles |
-| `scripts/recon/osint_gather.sh` | OSINT data collection |
-| `scripts/web/web_scan.sh` | Full web application scan |
-| `scripts/web/dir_fuzz.sh` | Directory & file fuzzing |
-| `scripts/web/header_audit.sh` | HTTP security header checker |
-| `scripts/web/ssl_audit.sh` | SSL/TLS configuration audit |
-| `scripts/network/arp_scan.sh` | LAN host discovery |
-| `scripts/network/packet_capture.sh` | Targeted packet capture |
-| `scripts/network/service_enum.sh` | Service banner grabbing |
-| `scripts/password/hash_crack.sh` | Multi-tool hash cracking |
-| `scripts/password/wordlist_gen.sh` | Custom wordlist generator |
-| `scripts/password/brute_ssh.sh` | SSH brute force (authorized use) |
-| `scripts/forensics/memory_analysis.sh` | Volatility memory forensics |
-| `scripts/forensics/log_analyzer.sh` | System log analysis |
-| `scripts/forensics/file_recovery.sh` | Deleted file recovery |
-| `scripts/post-exploit/linux_enum.sh` | Linux privilege escalation enum |
-| `scripts/post-exploit/windows_enum.ps1` | Windows post-exploitation |
-| `scripts/defensive/harden_ssh.sh` | SSH hardening |
-| `scripts/defensive/audit_system.sh` | Full system security audit |
-| `scripts/defensive/setup_ids.sh` | IDS/IPS setup (Suricata + Fail2Ban) |
-| `scripts/ctf/decode_all.sh` | Multi-format decoder |
-| `scripts/ctf/steg_toolkit.sh` | Steganography extraction toolkit |
-| `scripts/ctf/crypto_helper.py` | Common CTF crypto helpers |
+Scripts and third-party configurations may change system settings, inspect sensitive data, or contact external services. This repository does not replace a security assessment, incident-response plan, or vendor documentation.

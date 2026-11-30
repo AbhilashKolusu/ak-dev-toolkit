@@ -1,7 +1,7 @@
 # Windows / WSL2 Developer Setup
 
 Complete Windows developer environment using WSL2 (Windows Subsystem for Linux).
-Updated: April 2026 (Windows 11).
+**Version note:** Examples target Windows 11 and WSL2. Verify current Microsoft and package-manager guidance before applying version-sensitive commands.
 
 ---
 

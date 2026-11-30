@@ -133,4 +133,4 @@ Homebrew is a package manager for macOS. Install it by running the following com
 ## Conclusion
 
 With these tools and configurations, your macOS system will be set up for development and productivity. Customize further based on your specific needs and preferences.
-```` ▋
+ ▋

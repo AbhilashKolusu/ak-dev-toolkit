@@ -1,6 +1,6 @@
-# T3 Stack — Most Popular TypeScript Full-Stack
+# T3 Stack
 
-> Setup notes, examples, and practical guidance for T3 Stack — Most Popular TypeScript Full-Stack. Examples may be version-sensitive; verify current official documentation before use.
+> Practical guidance for a TypeScript-first full-stack application combining web UI, API contracts, database access, and validation. Verify current official documentation before use.
 
 **Category:** [Fullstack index](README.md)
 

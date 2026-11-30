@@ -2,6 +2,8 @@
 
 This folder keeps **one guide per framework**. Use this page only to compare options and navigate; framework-specific details live in their own files.
 
+Install an agent framework inside the application project's language package manager and lockfile. Do not treat an OS package or a model-provider API key as an application dependency. See [Package Management and Toolchains](../../../docs/package-management-and-toolchains.md).
+
 | Guide | Primary fit | Language |
 |---|---|---|
 | [Crew-ai.md](crew-ai.md) | Role-based agent teams and controlled Flows | Python |
@@ -42,3 +44,5 @@ flowchart TD
 ```
 
 Treat this as a shortlist, not a ranking. Confirm support, API stability, model/provider compatibility, license, privacy, and deployment requirements in the linked official docs. Keep versions pinned in the project that uses the framework.
+
+GitHub's 2026 Octoverse reports growth in agent-assisted development, but not a ranking of these frameworks. Prioritize task-specific evaluations, permissions, human review, and operational maturity; see [Technology Trends](../../../docs/technology-trends-2026.md).

@@ -1,7 +1,7 @@
 # macOS Developer Setup — Complete Guide
 
 Full setup for a macOS developer workstation from scratch.
-Updated: April 2026 (macOS Sequoia 15+).
+**Version note:** macOS releases and Homebrew packages change. Verify current Apple and package-manager instructions before applying version-sensitive settings or installs.
 
 ---
 

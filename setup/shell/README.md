@@ -1,7 +1,7 @@
 # Shell Setup — Zsh, Bash, Aliases, Dotfiles
 
 Complete shell configuration reference for productive terminal workflows.
-Updated: April 2026.
+Use current official documentation for your shell and package manager; profile syntax and plugin installation methods can change.
 
 ---
 

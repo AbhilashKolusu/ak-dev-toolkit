@@ -19,14 +19,16 @@ Updated: November 2026
 
 | Guide | Contents |
 |---|---|
-| [Tailwind CSS 4 — Recommended](tailwind-css-4-recommended.md) | Setup notes and examples. |
-| [shadcn/ui — Most Popular React UI](shadcn-ui-most-popular-react-ui.md) | Setup notes and examples. |
-| [Radix UI (Headless Primitives)](radix-ui-headless-primitives.md) | Setup notes and examples. |
-| [Framer Motion](framer-motion.md) | Setup notes and examples. |
-| [DaisyUI](daisyui.md) | Setup notes and examples. |
-| [Mantine](mantine.md) | Setup notes and examples. |
-| [Chakra UI v3](chakra-ui-v3.md) | Setup notes and examples. |
-| [Ant Design 5](ant-design-5.md) | Setup notes and examples. |
-| [Material UI (MUI) v6](material-ui-mui-v6.md) | Setup notes and examples. |
-| [CSS Architecture](css-architecture.md) | Setup notes and examples. |
-| [Design Systems Comparison](design-systems-comparison.md) | Setup notes and examples. |
+| [Tailwind CSS 4 — Recommended](tailwind-css-4-recommended.md) | Utility-first styling and design tokens for web applications. |
+| [shadcn/ui](shadcn-ui-react-ui-components.md) | Copy-owned React components built on accessible primitives. |
+| [Radix UI (Headless Primitives)](radix-ui-headless-primitives.md) | Accessible interaction primitives when visual styling is application-owned. |
+| [Framer Motion](framer-motion.md) | Motion and transitions for React interfaces. |
+| [DaisyUI](daisyui.md) | Ready-made component classes for Tailwind projects. |
+| [Mantine](mantine.md) | React components and hooks for product and dashboard UIs. |
+| [Chakra UI v3](chakra-ui-v3.md) | Accessible React components with a design-system layer. |
+| [Ant Design 5](ant-design-5.md) | Comprehensive React components for enterprise and data-heavy interfaces. |
+| [Material UI (MUI) v6](material-ui-mui-v6.md) | React components based on Google's Material Design language. |
+| [CSS Architecture](css-architecture.md) | Organize styles, tokens, layers, and component boundaries as a project grows. |
+| [Design Systems Comparison](design-systems-comparison.md) | Compare component ownership, accessibility, theming, and maintenance trade-offs. |
+
+Most options are installed as project-local JavaScript packages. Check the framework peer-dependency range, accessibility behavior, license, and upgrade path before adoption.

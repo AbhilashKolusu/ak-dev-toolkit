@@ -1,26 +1,21 @@
 # Docker Setup — Local Development Reference
 
 Docker Desktop, Compose, useful images, and local dev workflows.
-Updated: April 2026.
+Use the official installation instructions for the current host OS and supported Docker release. Keep application dependencies in the project's package manifest and lockfile, not in a global install.
 
 ---
 
-## Install
+## Install by platform
 
-```bash
-# macOS
-brew install --cask docker
+| Platform | Recommended starting point |
+|---|---|
+| macOS | [Docker Desktop for Mac](https://docs.docker.com/desktop/setup/install/mac-install/) |
+| Windows | [Docker Desktop for Windows](https://docs.docker.com/desktop/setup/install/windows-install/) with its supported WSL2 configuration |
+| Linux | [Docker Engine installation](https://docs.docker.com/engine/install/) for the exact distribution |
 
-# Linux (Ubuntu)
-curl -fsSL https://get.docker.com | sh
-sudo usermod -aG docker $USER    # add user to docker group (re-login required)
-newgrp docker
+Avoid piping a generic convenience installer into a privileged shell on production systems. On Linux, membership in the `docker` group can grant root-equivalent control; understand the security implications and use the installation guidance for your environment.
 
-# Verify
-docker --version
-docker compose version
-docker run hello-world
-```
+After installation, verify with `docker --version` and `docker compose version`. The [Docker guide](../../containers/docker/README.md) explains images, containers, and package boundaries.
 
 ---
 

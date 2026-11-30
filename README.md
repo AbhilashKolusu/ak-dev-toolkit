@@ -14,6 +14,7 @@ A practical, curated reference for setting up development environments and choos
 | Set up a new machine | [Setup guides](setup/README.md) |
 | Find a development or operations tool | [Tools](tools/README.md) |
 | Understand the repository and workflows visually | [Diagrams and architecture](docs/README.md) |
+| Understand platforms, packages, and current signals | [Platform workflows](docs/platforms-and-workflows.md) · [Package management](docs/package-management-and-toolchains.md) · [2026 trends](docs/technology-trends-2026.md) |
 | Review security and networking references | [Security](security/README.md) · [Networking](networking/README.md) · [Cybersecurity](cybersecurity/README.md) |
 
 ## Repository map
@@ -38,18 +39,19 @@ flowchart TD
 
 ## Technology landscape: what is changing?
 
-There is no single new language that developers must adopt. The clearest recent signal is **more TypeScript in web projects**: GitHub's 2025 Octoverse reported TypeScript becoming its most-used language in August 2025. Stack Overflow's 2025 survey reported a notable rise in Python use and highlighted `uv` among admired tools. These are adoption signals, not instructions to rewrite working systems.
+There is no single new language that developers must adopt. In the 2026 Stack Overflow survey, JavaScript remained the most-used language among respondents (62%), with Python (58%), SQL (58.4%), and TypeScript (43.8%) also widely used. GitHub's 2026 Octoverse reported rapid growth in agent-assisted workflows. These are signals from different populations and methods, not instructions to rewrite working systems.
 
 | Area | Worth learning or evaluating | Why it matters |
 |---|---|---|
-| Typed application development | TypeScript, Kotlin, Swift | Safer refactors and clearer contracts for larger teams |
+| Typed application development | TypeScript, Kotlin, Swift | Clearer contracts and useful checks for larger teams |
 | AI, data, and automation | Python; `uv`, Polars, DuckDB | Strong libraries, faster environment management, and capable local analytics |
 | Performance and systems | Rust, Go; evaluate Zig for specific low-level needs | Reliable services, command-line tools, infrastructure, and systems programming |
 | JavaScript/TypeScript runtime | Node.js LTS, Bun, Deno | Mature compatibility versus integrated tooling and alternative runtimes |
 | Web UI | React, Vue, Svelte, Angular, Astro | Choose by team familiarity, rendering needs, and product shape—not trend alone |
-| AI applications | MCP, agent frameworks, model gateways, tracing/evaluation | Tool integration and observable workflows matter more than a framework label |
+| AI applications | MCP, agent frameworks, model gateways, tracing/evaluation | Permissions, evaluation, privacy, and review matter more than a framework label |
 
 See [Languages](languages/README.md) for what is established versus emerging, and [Frameworks](frameworks/README.md) for practical selection notes.
+For current evidence and caveats, see [Technology Trends and How to Read Them](docs/technology-trends-2026.md).
 
 ## How to use this toolkit
 
@@ -67,17 +69,17 @@ See [Languages](languages/README.md) for what is established versus emerging, an
 | [`frameworks/`](frameworks/README.md) | Frontend, backend, mobile, AI/ML, data, UI, and testing references |
 | [`setup/`](setup/README.md) | OS, shell, language runtime, Docker, and cloud CLI setup |
 | [`tools/`](tools/README.md) | Developer tools, DevOps, AI, platform engineering, and observability |
-| [`containers/`](containers/docker/README.md) | Dockerfiles and container guidance |
+| [`containers/`](containers/README.md) | Container workflows, Docker, and OCI images |
 | [`networking/`](networking/README.md) | Networking references |
 | [`security/`](security/README.md) | Security and compliance practices |
 | [`cybersecurity/`](cybersecurity/README.md) | Defensive security and learning resources |
-| [`projects/`](projects/sandbox-demo/README.md) | Demonstrations and sandbox projects |
+| [`projects/`](projects/README.md) | Demonstrations and sandbox projects |
 | [`docs/`](docs/README.md) | Visual maps and architecture diagrams |
 
 ## Primary sources
 
-- [GitHub Octoverse 2025](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/)
-- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology/)
+- [GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/)
 - [Python supported versions](https://www.python.org/downloads/)
 - [Node.js release schedule](https://nodejs.org/en/about/previous-releases)
 - [TypeScript documentation](https://www.typescriptlang.org/docs/)

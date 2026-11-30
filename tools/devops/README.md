@@ -10,16 +10,17 @@ This folder contains curated DevOps tooling guidance, installation instructions,
 - Provide a high-level map for teams to choose the right tool for each workflow.
 
 ## Contents
-- `ansible/` - Infrastructure as code for provisioning and configuration management.
-- `argocd/` - GitOps continuous delivery for Kubernetes.
-- `aws/` - AWS CLI and cloud service provisioning guidance.
-- `docker/` - Containerization, BuildKit, compose, and advanced Dockerfile practices.
-- `elk-stack/` - ElasticSearch, Logstash, and Kibana logging pipeline.
-- `jenkins/` - CI/CD server setup and pipeline scripting.
-- `kubernetes/` - Kubernetes cluster deployment, security, and operations.
-- `prometheus-grafana/` - Monitoring, observability, and dashboarding.
-- `terraform/` - Immutable infrastructure as code for multi-cloud.
-- `vault/` - Secrets management and encryption as a service.
+- [Ansible](ansible/README.md) - Provisioning and configuration management.
+- [Argo CD](argocd/README.md) - GitOps reconciliation for Kubernetes applications.
+- [AWS](aws/README.md) - AWS CLI and cloud provisioning reference.
+- [Docker](docker/README.md) - Container images, Compose, BuildKit, and local workflows.
+- [ELK Stack](elk-stack/README.md) - Elasticsearch, Logstash, and Kibana log pipelines.
+- [Jenkins](jenkins/README.md) - CI/CD server administration and pipeline patterns.
+- [Kafka](../../frameworks/event-streaming/kafka.md) - Event streaming concepts and operations.
+- [Kubernetes](kubernetes/README.md) - Cluster operations, workload delivery, and security.
+- [Prometheus + Grafana](prometheus-grafana/README.md) - Metrics, dashboards, and alerting.
+- [Terraform](terraform/README.md) - Infrastructure as code and state management.
+- [Vault](vault/README.md) - Centralized secrets and dynamic credentials.
 
 ## Delivery workflow
 
@@ -55,9 +56,11 @@ cd ak-dev-toolkit/tools/devops
 # Read the master guide
 less README.md
 
-# Open the recommended deep dive
-less complete-setup/devops-tool-analysis.md
+# Open the cross-tool guide
+less complete-setup/README.md
 ```
+
+Use the [package-management guide](../../docs/package-management-and-toolchains.md) to distinguish host-installed CLIs from project dependencies. Use this toolset where it matches your deployment model; Kubernetes, GitOps, and multi-tool platforms add operational cost.
 
 ## Next actions
 1. Visit specific tool subfolder and follow README instructions.

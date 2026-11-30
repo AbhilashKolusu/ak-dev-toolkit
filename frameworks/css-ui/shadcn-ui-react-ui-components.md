@@ -1,6 +1,6 @@
-# shadcn/ui — Most Popular React UI
+# shadcn/ui
 
-> Setup notes, examples, and practical guidance for shadcn/ui — Most Popular React UI. Examples may be version-sensitive; verify current official documentation before use.
+> Practical guidance for building React interfaces from copy-owned components and accessible primitives. Verify current official documentation before use.
 
 **Category:** [Css Ui index](README.md)
 

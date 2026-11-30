@@ -12,20 +12,22 @@ For small edge-compatible services, also evaluate [Hono](https://hono.dev/) and 
 
 | Guide | Contents |
 |---|---|
-| [FastAPI (Python) — Recommended](fastapi-python-recommended.md) | Setup notes and examples. |
-| [Django + DRF (Python)](django-plus-drf-python.md) | Setup notes and examples. |
-| [Express.js (Node.js)](express-js-node-js.md) | Setup notes and examples. |
-| [NestJS (TypeScript)](nestjs-typescript.md) | Setup notes and examples. |
-| [Hono (TypeScript/Edge)](hono-typescript-edge.md) | Setup notes and examples. |
+| [FastAPI (Python) — Recommended](fastapi-python-recommended.md) | Typed, OpenAPI-first APIs; common in Python services and AI/data applications. |
+| [Django + DRF (Python)](django-plus-drf-python.md) | Integrated web apps and REST APIs that benefit from Django's ORM, admin, and auth. |
+| [Express.js (Node.js)](express-js-node-js.md) | Minimal HTTP services and middleware-heavy Node applications. |
+| [NestJS (TypeScript)](nestjs-typescript.md) | Structured, dependency-injected APIs for larger TypeScript teams. |
+| [Hono (TypeScript/Edge)](hono-typescript-edge.md) | Small APIs targeting Node, edge, and other supported JavaScript runtimes. |
 | [ASP.NET Core](aspnet-core.md) | .NET web APIs and services. |
 | [Spring Boot](spring-boot.md) | JVM-based services and APIs. |
 | [Laravel](laravel.md) | PHP web applications and APIs. |
 | [Ruby on Rails](ruby-on-rails.md) | Ruby web applications and APIs. |
-| [Go Fiber](go-fiber.md) | Setup notes and examples. |
-| [Fastify (Node.js)](fastify-node-js.md) | Setup notes and examples. |
-| [Axum (Rust)](axum-rust.md) | Setup notes and examples. |
-| [Docker for any backend](dockerizing-backends.md) | Setup notes and examples. |
-| [API Design Best Practices](api-design-best-practices.md) | Setup notes and examples. |
+| [Go Fiber](go-fiber.md) | Fast Go HTTP APIs with an Express-like development style. |
+| [Fastify (Node.js)](fastify-node-js.md) | Schema-aware Node services with a plugin-oriented architecture. |
+| [Axum (Rust)](axum-rust.md) | Typed asynchronous Rust APIs built around the Tokio ecosystem. |
+| [Docker for any backend](dockerizing-backends.md) | Package services consistently for local development, CI, and deployment. |
+| [API Design Best Practices](api-design-best-practices.md) | Choose HTTP, GraphQL, gRPC, or typed RPC contracts based on client needs. |
+
+Most backend frameworks use their language's project package manager; see [the package ecosystem map](../../docs/package-management-and-toolchains.md). Validate the framework's runtime and hosting support before selecting an edge or serverless target.
 | [GraphQL](graphql.md) | Query-oriented API schema and resolver patterns. |
 | [gRPC](grpc.md) | Contract-first remote procedure calls. |
 | [tRPC](trpc.md) | End-to-end typed TypeScript APIs. |

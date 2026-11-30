@@ -1,51 +1,46 @@
-# DevOps Complete Setup - 2026 Roadmap
+# DevOps Toolchain Guide
 
-This module is the enhanced setup collection for DevOps engineers. It consolidates profiles, decisions, and the latest toolchain details.
+This index connects the repository's focused DevOps guides. Tool versions, licenses, and support windows change; use each official release/support page rather than carrying a fixed version number in a generic checklist.
 
-## Objectives
-- Capture full setup workflows (install, configure, verify).
-- Provide tool comparisons and suitability guidance.
-- Build a carrier for per-tool deep-dive documents.
+For a comparison of the tools and how their package lifecycles differ, see [DevOps Tool Comparison](devops-tool-analysis.md).
 
-## Tool coverage
-1. Ansible
-2. Argo CD
-3. AWS CLI + Cloud infrastructure
-4. Docker + Podman
-5. ELK Stack
-6. Jenkins + GitHub Actions alternatives
-7. Kafka
-8. Kubernetes + K3s + EKS/GKE/AKS
-9. Prometheus + Grafana + Loki
-10. Terraform + Terragrunt
-11. Vault
+## Tool guides
 
-## How to use
-- Each tool has a subfolder in the parent directory.
-- Use `*_overview.md` in this folder to consolidate cross-tool patterns.
-- Use `TODO-update-<tool>.md` as living notes for updates.
+| Area | Guide | Common use |
+|---|---|---|
+| Configuration management | [Ansible](../ansible/README.md) | Configure hosts and automate repeatable operations. |
+| Kubernetes delivery | [Argo CD](../argocd/README.md) | Reconcile application configuration from Git. |
+| Cloud CLI | [AWS](../aws/README.md) | Work with AWS accounts and services using approved credentials. |
+| Containers | [Docker](../docker/README.md) | Build and run OCI-compatible application environments. |
+| Event streaming | [Kafka](../../../frameworks/event-streaming/kafka.md) | Handle durable event streams and asynchronous integration. |
+| Logging | [ELK Stack](../elk-stack/README.md) | Collect, search, and visualize application and infrastructure logs. |
+| CI/CD | [Jenkins](../jenkins/README.md) | Run self-managed build and delivery pipelines. |
+| Cluster orchestration | [Kubernetes](../kubernetes/README.md) | Schedule and manage containerized workloads at scale. |
+| Metrics and dashboards | [Prometheus + Grafana](../prometheus-grafana/README.md) | Collect service metrics, dashboards, and alerts. |
+| Infrastructure as code | [Terraform](../terraform/README.md) | Review and manage cloud infrastructure changes as code. |
+| Secrets | [Vault](../vault/README.md) | Centralize secret access and lifecycle controls. |
 
-## 2026 updates
-- Recommend Terraform 1.9+ with `provider_installation` and performance tuning.
-- Recommend Ansible 2.14+ and automation with `ansible-navigator` and `ansible-core`.
-- Recommend Kubernetes 1.30+ and `kubeadm` / cluster API patterns.
-- Add GitOps with Argo CD + Flux for environment drift detection.
-- Add policy as code using OPA (Open Policy Agent) and GitHub repo enforcement.
+## How the tools fit together
 
-## Getting started checklist
-- [ ] Validate each tool README exist and has install steps.
-- [ ] Run `./languages/scripts/check-env.sh` to evaluate local dependencies (optional).
-- [ ] Add `setup-guides/` for cloud-specific quickstarts (GCP/AWS/Azure).  
+```mermaid
+flowchart LR
+    Git[Version-controlled source] --> CI[Build · test · scan]
+    CI --> Artifact[Versioned artifact]
+    IaC[Infrastructure as code] --> Platform[Cloud · VM · cluster]
+    Artifact --> Delivery[Approved deployment]
+    Platform --> Delivery
+    Delivery --> Runtime[Application runtime]
+    Runtime --> Telemetry[Metrics · logs · traces]
+```
 
-## Cross-tool best practices
-- Single source of truth: infrastructure as code in `terraform/`, config in `ansible/`.
-- Immutable infrastructure + ephemeral containers in `docker/` + `kubernetes/`.
-- Observability pivot: metric + trace + logs using `prometheus-grafana` and `elk-stack`.
-- Secrets lifecycle: `vault/` for backend, integrate with CI and container secrets manager.
-- Security: `kubernetes` RBAC, `OSPP` sysctl, and OPA integration.
+Start with the smallest set that matches the actual operating model. Kubernetes, a separate GitOps controller, multiple CI systems, and self-hosted observability each add operational responsibility.
 
-## Add-ons (future)
-- `k9s` for terminal Kubernetes UX.
-- `stern` and `kubectl-trace` for debugging.
-- `argocd-image-updater` and `fluxcd` for GitOps drift control.
-- `grype` and `trivy` for container scanning.
+## Reproducible installation
+
+- Install host CLIs using the official instructions for macOS, Windows, or the Linux distribution.
+- Pin application dependencies in the project's package manifest and lockfile.
+- Keep infrastructure and application dependencies separate.
+- Use least-privilege cloud credentials, protected deployment environments, and reviewed changes.
+- Confirm resource costs, quotas, regions, and cleanup steps before creating cloud infrastructure.
+
+See [Setup](../../../setup/README.md), [Package Management and Toolchains](../../../docs/package-management-and-toolchains.md), and [Development Platforms](../../../docs/platforms-and-workflows.md).

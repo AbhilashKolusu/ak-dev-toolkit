@@ -6,12 +6,12 @@ This guide separates **widely adopted languages** from **newer or fast-evolving 
 
 ## What changed recently?
 
-- **TypeScript adoption accelerated:** GitHub's 2025 Octoverse reported TypeScript overtaking Python and JavaScript on GitHub in August 2025. Typed JavaScript is increasingly the default in web project scaffolds.
-- **Python remains a major growth area:** Stack Overflow's 2025 survey reported a seven percentage-point increase in Python usage year over year, connected to AI, data science, and backend development.
+- **JavaScript remains broadly used:** In Stack Overflow's 2026 survey, JavaScript was used by 62% of respondents, Python by 58%, and TypeScript by 43.8%. This is survey usage, not a universal market-share ranking.
+- **AI-assisted development is changing workflows:** GitHub's 2026 Octoverse reported a rapid increase in pull requests started with an agent. The language still matters less than reviewing generated changes, testing them, and understanding the runtime and package ecosystem.
 - **Tooling is changing faster than language fundamentals:** Python's `uv`, JS/TS runtimes such as Bun and Deno, and AI-assisted development workflows are changing project setup and iteration.
 - **Systems languages are attracting attention:** Rust and Go are established options; Zig is an actively evolving alternative for low-level work. Evaluate support, ecosystem maturity, and hiring before adopting.
 
-These are community and platform signals, not a universal ranking or a reason to migrate a working codebase.
+These are community and platform signals, not a universal ranking or a reason to migrate a working codebase. See [Technology Trends](../docs/technology-trends-2026.md) for source and methodology notes.
 
 ## Language map
 
@@ -33,7 +33,7 @@ These are community and platform signals, not a universal ranking or a reason to
 
 ## Individual language guides
 
-These are curated guides for widely used, important specialist, and emerging languages—not a literal list of every language ever created. Each guide includes macOS setup notes, a verification command, a minimal first program, and official documentation.
+These are curated guides for widely used, important specialist, and emerging languages—not a literal list of every language ever created. Each guide includes macOS setup notes, a verification command, a minimal first program, and official documentation. For Windows and Linux host setup, follow the linked official instructions and the [platform guide](../docs/platforms-and-workflows.md); package managers and lockfiles are mapped in the [toolchain guide](../docs/package-management-and-toolchains.md).
 
 ### General-purpose and application development
 
@@ -114,7 +114,7 @@ These are curated guides for widely used, important specialist, and emerging lan
 3. Open the language guide and use its current macOS setup instructions; prefer a version manager when you need multiple runtimes.
 4. Verify the installed compiler/runtime, then pin the version in the project and use its lockfile or dependency manifest.
 
-Do not install every language globally. Add only the toolchains needed for a project. The shared [language scripting utilities](scripts/README.md) live beside this catalog; `scripts/check-env.sh` remains as a compatibility wrapper.
+Do not install every language globally. Add only the toolchains needed for a project. Shared language-oriented utilities live in [languages/scripts](scripts/README.md). For how operating-system packages, runtime managers, and per-project package managers fit together, see [Package Management and Toolchains](../docs/package-management-and-toolchains.md).
 
 ## Choose by goal
 
@@ -158,7 +158,7 @@ flowchart TD
 
 ## Sources
 
-- [GitHub Octoverse 2025](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/)
-- [Stack Overflow Developer Survey 2025: Technology](https://survey.stackoverflow.co/2025/technology/)
+- [GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/)
+- [Stack Overflow Developer Survey 2026: Technology](https://survey.stackoverflow.co/2026/technology/)
 - [Python release lifecycle](https://www.python.org/downloads/)
 - [Node.js release schedule](https://nodejs.org/en/about/previous-releases)

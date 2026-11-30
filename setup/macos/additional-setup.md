@@ -155,5 +155,4 @@ brew install go
    ```
 
 2. **Bartender**: Organize your menu bar icons.
-   ```sh
  ▋
