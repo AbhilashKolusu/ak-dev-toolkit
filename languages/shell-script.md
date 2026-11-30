@@ -33,3 +33,21 @@ Prefer POSIX sh only when portability is a requirement; otherwise document the r
 
 - [Shell scripting documentation](https://pubs.opengroup.org/onlinepubs/9799919799/)
 - [Language catalog](README.md)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Author["Developer"]
+    Source["Source files"]
+    Topic["Shell scripting"]
+    Deps["Project packages and tools"]
+    Target["Program library or runtime"]
+    Author -->|"writes"| Source
+    Source -->|"uses"| Topic
+    Topic -->|"combines with"| Deps
+    Deps -->|"builds or runs"| Target
+```

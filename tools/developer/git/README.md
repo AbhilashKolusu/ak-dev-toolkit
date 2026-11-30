@@ -519,3 +519,21 @@ git restore --staged file.txt      # unstage
 - [Git Flight Rules](https://github.com/k88hudson/git-flight-rules)
 - [Learn Git Branching (interactive)](https://learngitbranching.js.org/)
 - [Scalar Documentation](https://github.com/microsoft/scalar)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Dev["Developer"]
+    Topic["Git - Version Control System"]
+    Source["Source control"]
+    Checks["Build and tests"]
+    Review["Review workflow"]
+    Dev -->|"uses"| Topic
+    Topic -->|"edits"| Source
+    Source -->|"triggers"| Checks
+    Checks -->|"supports"| Review
+```

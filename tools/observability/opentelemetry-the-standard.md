@@ -52,3 +52,21 @@ from fastapi import FastAPI
 setup_telemetry("payment-service")
 app = FastAPI()
 ```
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    App["Application"]
+    Instrument["Instrumentation"]
+    Topic["OpenTelemetry - The Standard"]
+    Backend["Telemetry backend"]
+    Alert["Dashboards and alerts"]
+    App -->|"emits"| Instrument
+    Instrument -->|"is configured by"| Topic
+    Topic -->|"sends to"| Backend
+    Backend -->|"drives"| Alert
+```

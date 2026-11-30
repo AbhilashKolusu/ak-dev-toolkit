@@ -19,3 +19,21 @@
 
 - [Electron documentation](https://www.electronjs.org/docs/latest/)
 - [Electron security recommendations](https://www.electronjs.org/docs/latest/tutorial/security)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    User["User"]
+    Ui["Application UI"]
+    Topic["Electron"]
+    Native["Native platform APIs"]
+    Package["Desktop package"]
+    User -->|"uses"| Ui
+    Ui -->|"runs in"| Topic
+    Topic -->|"bridges to"| Native
+    Native -->|"ships through"| Package
+```

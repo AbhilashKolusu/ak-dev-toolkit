@@ -22,3 +22,21 @@ trivy image --exit-code 1 --severity CRITICAL your-image:latest
 ## Generate SARIF for GitHub Security tab
 trivy image --format sarif --output trivy-results.sarif your-image:latest
 ```
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Source["Source and dependencies"]
+    Topic["Container Security"]
+    Policy["Security controls"]
+    Review["Findings and review"]
+    Release["Approved release"]
+    Source -->|"is checked by"| Topic
+    Topic -->|"enforces"| Policy
+    Policy -->|"produces"| Review
+    Review -->|"gates"| Release
+```

@@ -34,3 +34,21 @@ Choose the data store from access patterns, consistency, operations, and recover
 | [Weaviate](weaviate.md) | Vector database with configurable retrieval and schema options. |
 
 In the Stack Overflow 2026 survey, PostgreSQL and SQLite were the most-used databases among respondents. Treat this as a broad learning signal, not a workload recommendation; see [Technology Trends](../../docs/technology-trends-2026.md) and the [package map](../../docs/package-management-and-toolchains.md).
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    App["Application"]
+    Client["Driver or ORM"]
+    Topic["Databases ORMs - Setup Reference"]
+    Data["Persistent data"]
+    Ops["Backup and monitoring"]
+    App -->|"uses"| Client
+    Client -->|"connects to"| Topic
+    Topic -->|"stores"| Data
+    Data -->|"requires"| Ops
+```

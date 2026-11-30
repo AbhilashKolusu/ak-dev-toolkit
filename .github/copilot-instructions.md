@@ -56,3 +56,21 @@ This is a **strong preference** - suggest improvements for incomplete documentat
 - Updating existing guides
 - Reviewing PRs for documentation changes
 - Any .md file in tools/, setup/, or documentation folders
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Request["Contributor request"]
+    Rules["Repository instructions"]
+    Change["Proposed change"]
+    Checks["Automated checks"]
+    Review["Human review"]
+    Request -->|"uses"| Rules
+    Rules -->|"guides"| Change
+    Change -->|"runs through"| Checks
+    Checks -->|"supports"| Review
+```

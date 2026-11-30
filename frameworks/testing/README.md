@@ -26,3 +26,21 @@ Use the test runner recommended by the framework and keep tests close to observa
 | [Testing Best Practices](testing-best-practices.md) | Layer tests by risk, feedback speed, and observable behavior. |
 
 Install test runners as project development dependencies and keep the lockfile committed; see [Package Management and Toolchains](../../docs/package-management-and-toolchains.md).
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Code["Application code"]
+    Topic["Testing Frameworks - Setup Reference"]
+    Runner["Test runner"]
+    Report["Test results"]
+    Ci["CI workflow"]
+    Code -->|"is checked by"| Topic
+    Topic -->|"configures"| Runner
+    Runner -->|"produces"| Report
+    Report -->|"gates"| Ci
+```

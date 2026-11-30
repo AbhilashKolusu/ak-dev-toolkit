@@ -560,3 +560,21 @@ kubectl apply -f https://raw.githubusercontent.com/ansible/awx-operator/devel/de
 - [Ansible Best Practices](https://docs.ansible.com/ansible/latest/tips_tricks/ansible_tips_tricks.html)
 - [Jinja2 Template Documentation](https://jinja.palletsprojects.com/)
 - [Ansible Examples (GitHub)](https://github.com/ansible/ansible-examples)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Change["Versioned change"]
+    Topic["Ansible - Configuration Management and Aut"]
+    Build["Build and test"]
+    Deploy["Approved deployment"]
+    Ops["Operations feedback"]
+    Change -->|"enters"| Topic
+    Topic -->|"runs"| Build
+    Build -->|"gates"| Deploy
+    Deploy -->|"feeds"| Ops
+```

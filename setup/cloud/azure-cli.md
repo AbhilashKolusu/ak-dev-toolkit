@@ -1,71 +1,28 @@
 # Azure CLI
 
-**Category:** [Cloud setup index](README.md)
+The Azure CLI is documented in the provider-specific guide. Use Microsoft's current installation instructions and verify the active tenant and subscription before working.
 
-## Install & Configure
+- [Azure setup and resource model](azure/README.md)
+- [Azure tools and service catalog](azure/tools.md)
+- [Official installation guide](https://learn.microsoft.com/cli/azure/install-azure-cli)
+- [Official authentication guide](https://learn.microsoft.com/cli/azure/authenticate-azure-cli)
 
-```bash
-## macOS
-brew install azure-cli
+This page remains as a compatibility link for older references.
 
-## Linux
-curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+## Architecture at a glance
 
-az --version
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
 
-## Login
-az login
-az login --use-device-code          # for headless envs
-
-## Set subscription
-az account list --output table
-az account set --subscription "My Subscription"
-az account show
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Dev["Developer workstation"]
+    Cli["Provider CLI or SDK"]
+    Identity["Approved identity"]
+    Api["Cloud service API"]
+    Ops["Logs and cost controls"]
+    Dev -->|"runs"| Cli
+    Cli -->|"authenticates with"| Identity
+    Identity -->|"authorizes"| Api
+    Api -->|"feeds"| Ops
 ```
-
-## Core commands
-
-```bash
-## Resource groups
-az group list --output table
-az group create --name mygroup --location eastus
-az group delete --name mygroup
-
-## Virtual Machines
-az vm list --output table
-az vm start --resource-group mygroup --name myvm
-az vm stop --resource-group mygroup --name myvm
-az vm ssh --resource-group mygroup --name myvm
-
-## Azure Container Registry (ACR)
-az acr list --output table
-az acr login --name myregistry
-docker tag myapp myregistry.azurecr.io/myapp:latest
-docker push myregistry.azurecr.io/myapp:latest
-
-## Azure Kubernetes Service (AKS)
-az aks list --output table
-az aks get-credentials --resource-group mygroup --name myaks
-kubectl get nodes
-
-## App Service
-az webapp list --output table
-az webapp deploy --resource-group mygroup --name myapp --src-path ./dist.zip
-
-## Azure Functions
-az functionapp list --output table
-
-## Storage
-az storage account list --output table
-az storage blob upload --account-name mystorage --container mycontainer --file ./file.txt --name file.txt
-
-## Key Vault (secrets)
-az keyvault list --output table
-az keyvault secret set --vault-name mykeyvault --name MySecret --value "myvalue"
-az keyvault secret show --vault-name mykeyvault --name MySecret --query value -o tsv
-
-## Logs
-az monitor activity-log list --output table
-```
-
----

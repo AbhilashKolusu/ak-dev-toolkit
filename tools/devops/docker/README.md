@@ -399,3 +399,21 @@ docker buildx build --builder cloud-myorg-mybuilder --tag myapp:1.0 .
 - [BuildKit Documentation](https://docs.docker.com/build/buildkit/)
 - [Docker Scout](https://docs.docker.com/scout/)
 - [Awesome Docker (GitHub)](https://github.com/veggiemonk/awesome-docker)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Change["Versioned change"]
+    Topic["Docker - Containerization Platform"]
+    Build["Build and test"]
+    Deploy["Approved deployment"]
+    Ops["Operations feedback"]
+    Change -->|"enters"| Topic
+    Topic -->|"runs"| Build
+    Build -->|"gates"| Deploy
+    Deploy -->|"feeds"| Ops
+```

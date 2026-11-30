@@ -20,3 +20,21 @@ Code agents may execute generated code. Never run untrusted generated code direc
 
 - [smolagents documentation](https://huggingface.co/docs/smolagents/en/index)
 - [smolagents source repository](https://github.com/huggingface/smolagents)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    User["User or event"]
+    Topic["Hugging Face smolagents"]
+    Model["Model and approved tools"]
+    Review["Human review"]
+    Trace["Evaluation and traces"]
+    User -->|"starts"| Topic
+    Topic -->|"coordinates"| Model
+    Model -->|"returns for"| Review
+    Review -->|"records"| Trace
+```

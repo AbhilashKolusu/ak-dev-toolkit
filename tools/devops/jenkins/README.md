@@ -479,3 +479,21 @@ Jenkins will scan the repository and create a pipeline for every branch containi
 - [Blue Ocean Documentation](https://www.jenkins.io/doc/book/blueocean/)
 - [Jenkins Best Practices (CloudBees)](https://www.cloudbees.com/blog/jenkins-best-practices)
 - [Jenkins Kubernetes Plugin](https://plugins.jenkins.io/kubernetes/)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Change["Versioned change"]
+    Topic["Jenkins - Continuous Integration and Deliv"]
+    Build["Build and test"]
+    Deploy["Approved deployment"]
+    Ops["Operations feedback"]
+    Change -->|"enters"| Topic
+    Topic -->|"runs"| Build
+    Build -->|"gates"| Deploy
+    Deploy -->|"feeds"| Ops
+```

@@ -31,3 +31,21 @@ Most backend frameworks use their language's project package manager; see [the p
 | [GraphQL](graphql.md) | Query-oriented API schema and resolver patterns. |
 | [gRPC](grpc.md) | Contract-first remote procedure calls. |
 | [tRPC](trpc.md) | End-to-end typed TypeScript APIs. |
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Client["Client or event"]
+    Topic["Backend Frameworks - Setup Reference"]
+    Service["Application services"]
+    Data["Database or queue"]
+    Ops["Logs and metrics"]
+    Client -->|"calls"| Topic
+    Topic -->|"routes to"| Service
+    Service -->|"reads or writes"| Data
+    Service -->|"emits"| Ops
+```

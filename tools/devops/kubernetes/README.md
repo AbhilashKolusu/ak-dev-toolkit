@@ -564,3 +564,21 @@ argocd app create my-app \
 - [Kubernetes The Hard Way (Kelsey Hightower)](https://github.com/kelseyhightower/kubernetes-the-hard-way)
 - [CNCF Landscape](https://landscape.cncf.io/)
 - [Kustomize Documentation](https://kustomize.io/)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Change["Versioned change"]
+    Topic["Kubernetes K8s - Container Orchestration"]
+    Build["Build and test"]
+    Deploy["Approved deployment"]
+    Ops["Operations feedback"]
+    Change -->|"enters"| Topic
+    Topic -->|"runs"| Build
+    Build -->|"gates"| Deploy
+    Deploy -->|"feeds"| Ops
+```

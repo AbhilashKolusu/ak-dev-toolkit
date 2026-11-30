@@ -518,3 +518,21 @@ Migration is straightforward for most configurations: replace `terraform` with `
 - [Terragrunt](https://terragrunt.gruntwork.io/) -- thin wrapper for keeping Terraform DRY
 - [tflint](https://github.com/terraform-linters/tflint) -- Terraform linter
 - [Checkov](https://www.checkov.io/) -- Static analysis for IaC security
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Change["Versioned change"]
+    Topic["Terraform - Infrastructure as Code"]
+    Build["Build and test"]
+    Deploy["Approved deployment"]
+    Ops["Operations feedback"]
+    Change -->|"enters"| Topic
+    Topic -->|"runs"| Build
+    Build -->|"gates"| Deploy
+    Deploy -->|"feeds"| Ops
+```

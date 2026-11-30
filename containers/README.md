@@ -16,3 +16,21 @@ Container guides explain how to package and run an application with a repeatable
 - Isolate application dependencies while keeping secrets and persistent data outside the image.
 
 Start with the [platform guide](../docs/platforms-and-workflows.md) and [package-management guide](../docs/package-management-and-toolchains.md) to distinguish host tools, language dependencies, and image contents.
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Source["Application source"]
+    Build["Container build"]
+    Topic["Containers"]
+    Registry["Image registry"]
+    Runtime["Runtime and telemetry"]
+    Source -->|"feeds"| Build
+    Build -->|"uses"| Topic
+    Topic -->|"produces image for"| Registry
+    Registry -->|"delivers to"| Runtime
+```

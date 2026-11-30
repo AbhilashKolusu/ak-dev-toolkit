@@ -18,3 +18,21 @@
 ## Start here
 
 - [Unreal Engine documentation](https://dev.epicgames.com/documentation/en-us/unreal-engine)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Player["Player input"]
+    Topic["Unreal Engine"]
+    Logic["Game systems"]
+    Platform["Graphics audio and input"]
+    Release["Target platform"]
+    Player -->|"interacts with"| Topic
+    Topic -->|"runs"| Logic
+    Logic -->|"uses"| Platform
+    Platform -->|"ships to"| Release
+```

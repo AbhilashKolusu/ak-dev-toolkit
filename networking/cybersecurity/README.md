@@ -1695,3 +1695,21 @@ crunch 6 8 -t @@@@##                       # pattern: 4 letters + 2 digits
 pip install cupp
 cupp -i                          # interactive profile
 ```
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Host["Managed host"]
+    Dns["Name resolution"]
+    Route["Routing and policy"]
+    Service["Authorized service"]
+    Telemetry["Approved telemetry"]
+    Host -->|"resolves"| Dns
+    Dns -->|"uses"| Route
+    Route -->|"connects to"| Service
+    Service -->|"emits"| Telemetry
+```

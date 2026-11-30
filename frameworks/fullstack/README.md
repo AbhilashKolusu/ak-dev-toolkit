@@ -31,3 +31,21 @@ For a new React full-stack application, check the current React Router framework
 | [Deployment Platforms](deployment-platforms.md) | Compare hosting options by runtime, build model, region, and operations. |
 
 Full-stack projects commonly share package manifests across UI and server code. Keep server secrets, browser bundles, and deployment configuration distinct; see [package management](../../docs/package-management-and-toolchains.md).
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Browser["Browser client"]
+    Topic["Full-Stack Frameworks Stacks - Setup Refer"]
+    Server["Server and API"]
+    Data["Database or cache"]
+    Ops["Telemetry"]
+    Browser -->|"uses"| Topic
+    Topic -->|"routes to"| Server
+    Server -->|"reads or writes"| Data
+    Server -->|"emits"| Ops
+```

@@ -565,3 +565,21 @@ spec:
 - [Vault GitHub Repository](https://github.com/hashicorp/vault)
 - [Vault Helm Chart](https://github.com/hashicorp/vault-helm)
 - [Vault Agent Injector Guide](https://developer.hashicorp.com/vault/docs/platform/k8s/injector)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Change["Versioned change"]
+    Topic["HashiCorp Vault - Secrets Management"]
+    Build["Build and test"]
+    Deploy["Approved deployment"]
+    Ops["Operations feedback"]
+    Change -->|"enters"| Topic
+    Topic -->|"runs"| Build
+    Build -->|"gates"| Deploy
+    Deploy -->|"feeds"| Ops
+```

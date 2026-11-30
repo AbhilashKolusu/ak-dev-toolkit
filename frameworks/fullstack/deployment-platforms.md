@@ -16,3 +16,21 @@
 | Supabase | BaaS, Postgres, auth | Great |
 | PlanetScale | MySQL serverless | Good (deprecated branches) |
 | Neon | Postgres serverless | Excellent |
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Browser["Browser client"]
+    Topic["Deployment Platforms"]
+    Server["Server and API"]
+    Data["Database or cache"]
+    Ops["Telemetry"]
+    Browser -->|"uses"| Topic
+    Topic -->|"routes to"| Server
+    Server -->|"reads or writes"| Data
+    Server -->|"emits"| Ops
+```

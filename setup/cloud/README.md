@@ -1,17 +1,32 @@
-# Cloud CLI Tools — AWS, GCP, Azure, Terraform
+# Cloud Setup: AWS, Azure, and Google Cloud
 
-Setup and command reference for major cloud CLIs. Cloud credentials and commands can affect billable resources; use least privilege and verify the selected account, region, and environment before running changes.
+Provider-specific learning paths for common developer tools and cloud service categories. This is a practical core catalog, not an exhaustive listing of every product or SKU.
 
----
+> Cloud commands can expose data, change infrastructure, and incur charges. Start with read-only examples, use least-privilege identities, and verify tenant/account, project/subscription, region, and environment before making changes.
 
-## Individual guides
+<!-- architecture-diagram-checked: conceptual flow, short labels, unique ids -->
+```mermaid
+flowchart LR
+    Dev["Developer workstation"] -->|"uses"| Cli["Provider CLI and SDK"]
+    Cli -->|"authenticates through"| Identity["Provider identity and policy"]
+    Identity -->|"authorizes"| Api["Cloud control plane"]
+    Api -->|"manages"| Services["Compute data network and delivery"]
+    Services -->|"emits telemetry"| Observe["Logs metrics and cost data"]
+```
 
-| Guide | Contents |
-|---|---|
-| [AWS CLI v2](aws-cli-v2.md) | Authenticate to AWS and inspect/manage services through approved permissions. |
-| [Google Cloud SDK (gcloud)](google-cloud-sdk-gcloud.md) | Use Google Cloud command-line tools and configuration profiles. |
-| [Azure CLI](azure-cli.md) | Manage Azure resources and subscriptions with scoped authentication. |
-| [Terraform](terraform.md) | Plan and review declarative infrastructure changes. |
-| [Multi-Cloud Reference](multi-cloud-reference.md) | Compare provider CLIs and avoid unnecessary duplication. |
+## Provider guides
 
-Cloud CLIs are host tools; provider SDKs are project dependencies; Terraform providers are infrastructure-plugin dependencies. Keep those layers and their credentials separate. See [Package Management and Toolchains](../../docs/package-management-and-toolchains.md).
+| Provider | Start here | Focus |
+|---|---|---|
+| AWS | [AWS setup](aws/README.md) and [AWS tools catalog](aws/tools.md) | IAM Identity Center, AWS CLI and SDKs, compute, storage, messaging, monitoring, and delivery. |
+| Google Cloud | [Google Cloud setup](gcp/README.md) and [Google Cloud tools catalog](gcp/tools.md) | gcloud, project and IAM model, Cloud Run, GKE, data services, observability, and delivery. |
+| Azure | [Azure setup](azure/README.md) and [Azure tools catalog](azure/tools.md) | Azure CLI, Entra ID and RBAC, App Service, Functions, containers, data, monitoring, and delivery. |
+
+## Cross-cloud references
+
+- [Multi-cloud service comparison](multi-cloud-reference.md)
+- [Terraform and infrastructure as code](terraform.md)
+- [Package Management and Toolchains](../../docs/package-management-and-toolchains.md)
+- [Development Platforms](../../docs/platforms-and-workflows.md)
+
+Keep provider CLIs as host tools, language SDKs in the application project's package manager, and IaC providers in the infrastructure project. Do not copy credentials between these layers.

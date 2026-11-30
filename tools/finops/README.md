@@ -236,3 +236,21 @@ aws ce create-anomaly-subscription \
 | **CloudHealth** | Multi-cloud cost management | Paid |
 | **Spot.io** | Spot instance automation | % of savings |
 | **CAST AI** | K8s cost optimization | % of savings |
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Usage["Cloud usage"]
+    Topic["FinOps - Cloud Cost Management"]
+    Cost["Allocation and budgets"]
+    Owner["Service owner"]
+    Action["Reviewed action"]
+    Usage -->|"is analyzed by"| Topic
+    Topic -->|"organizes"| Cost
+    Cost -->|"notifies"| Owner
+    Owner -->|"reviews"| Action
+```

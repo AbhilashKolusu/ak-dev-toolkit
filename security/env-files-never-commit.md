@@ -25,3 +25,21 @@ Inspect existing ignore rules before adding patterns. Some frameworks use specif
 Use the platform or team's approved local secret storage on macOS, Windows, and Linux. Shell environment variables are inherited by child processes and may be exposed through logs, crash reports, or process inspection; do not export long-lived credentials globally.
 
 For CI/CD, use protected repository/environment secrets or a cloud secret manager. See [GitHub Secrets](github-secrets-ci-cd.md), [Vault](hashicorp-vault-production-secrets.md), and the [setup index](../setup/README.md).
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Dev["Developer and source"]
+    Topic["Local Environment Files: Keep Secrets Out "]
+    Controls["Security controls"]
+    Ci["CI review"]
+    Release["Approved release"]
+    Dev -->|"adopts"| Topic
+    Topic -->|"configures"| Controls
+    Controls -->|"runs in"| Ci
+    Ci -->|"gates"| Release
+```

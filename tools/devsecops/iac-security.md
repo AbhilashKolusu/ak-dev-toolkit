@@ -22,3 +22,21 @@ checkov -d . --output-format sarif --output-file-path .
 brew install tfsec
 tfsec . --format sarif > tfsec-results.sarif
 ```
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Source["Source and dependencies"]
+    Topic["IaC Security"]
+    Policy["Security controls"]
+    Review["Findings and review"]
+    Release["Approved release"]
+    Source -->|"is checked by"| Topic
+    Topic -->|"enforces"| Policy
+    Policy -->|"produces"| Review
+    Review -->|"gates"| Release
+```

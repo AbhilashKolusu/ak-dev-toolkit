@@ -469,3 +469,21 @@ argocd cluster list
 - [ApplicationSet Controller Docs](https://argocd-applicationset.readthedocs.io/)
 - [GitOps Working Group](https://opengitops.dev/)
 - [ArgoCD Autopilot](https://argocd-autopilot.readthedocs.io/)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Change["Versioned change"]
+    Topic["ArgoCD - GitOps Continuous Delivery for Ku"]
+    Build["Build and test"]
+    Deploy["Approved deployment"]
+    Ops["Operations feedback"]
+    Change -->|"enters"| Topic
+    Topic -->|"runs"| Build
+    Build -->|"gates"| Deploy
+    Deploy -->|"feeds"| Ops
+```

@@ -24,3 +24,21 @@ Microsoft Agent Framework provides agent abstractions, model integrations, tools
 - [Microsoft Agent Framework source](https://github.com/microsoft/agent-framework)
 - [AutoGen migration guide](https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/)
 - [Microsoft Agent Framework documentation](https://learn.microsoft.com/en-us/agent-framework/)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    User["User or event"]
+    Topic["Microsoft Agent Framework"]
+    Model["Model and approved tools"]
+    Review["Human review"]
+    Trace["Evaluation and traces"]
+    User -->|"starts"| Topic
+    Topic -->|"coordinates"| Model
+    Model -->|"returns for"| Review
+    Review -->|"records"| Trace
+```

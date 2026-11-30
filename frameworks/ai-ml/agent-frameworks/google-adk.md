@@ -22,3 +22,21 @@ Google ADK supports building agents and workflows, with integrations for Google'
 
 - [Google ADK documentation](https://adk.dev/)
 - [ADK source repository](https://github.com/google/adk-python)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    User["User or event"]
+    Topic["Google Agent Development Kit ADK"]
+    Model["Model and approved tools"]
+    Review["Human review"]
+    Trace["Evaluation and traces"]
+    User -->|"starts"| Topic
+    Topic -->|"coordinates"| Model
+    Model -->|"returns for"| Review
+    Review -->|"records"| Trace
+```

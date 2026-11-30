@@ -426,3 +426,21 @@ aws apprunner create-service \
 - [AWS Pricing Calculator](https://calculator.aws/)
 - [AWS re:Post (Community)](https://repost.aws/)
 - [eksctl Documentation](https://eksctl.io/)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Change["Versioned change"]
+    Topic["AWS Amazon Web Services Setup Guide"]
+    Build["Build and test"]
+    Deploy["Approved deployment"]
+    Ops["Operations feedback"]
+    Change -->|"enters"| Topic
+    Topic -->|"runs"| Build
+    Build -->|"gates"| Deploy
+    Deploy -->|"feeds"| Ops
+```

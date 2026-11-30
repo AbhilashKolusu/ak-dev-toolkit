@@ -29,3 +29,21 @@ Updated: November 2026
 | [Publishing](publishing.md) | Prepare signing, testing, store metadata, and release workflows. |
 
 Mobile toolchains are platform-sensitive: iOS build/signing requires Apple's supported environment, while Android setup uses Android Studio/SDK tooling. Check each framework's current OS and plugin matrix before choosing.
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    User["Mobile user"]
+    App["Mobile application"]
+    Topic["Mobile Frameworks - Setup Reference"]
+    Native["Native platform services"]
+    Api["Backend API"]
+    User -->|"uses"| App
+    App -->|"runs with"| Topic
+    Topic -->|"bridges to"| Native
+    App -->|"communicates with"| Api
+```

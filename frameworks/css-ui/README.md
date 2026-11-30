@@ -32,3 +32,21 @@ Updated: November 2026
 | [Design Systems Comparison](design-systems-comparison.md) | Compare component ownership, accessibility, theming, and maintenance trade-offs. |
 
 Most options are installed as project-local JavaScript packages. Check the framework peer-dependency range, accessibility behavior, license, and upgrade path before adoption.
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    User["User"]
+    Browser["Browser runtime"]
+    Topic["CSS UI Frameworks - Setup Reference"]
+    Api["Application API"]
+    State["Data and UI state"]
+    User -->|"uses"| Browser
+    Browser -->|"renders"| Topic
+    Topic -->|"calls"| Api
+    Api -->|"updates"| State
+```

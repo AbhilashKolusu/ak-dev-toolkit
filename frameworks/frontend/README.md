@@ -35,3 +35,21 @@ Updated: November 2026
 | [State Management](state-management.md) | Select local, shared, server, and URL state patterns by application need. |
 
 These projects typically share the Node package ecosystem, but their server runtimes and deployment targets differ. See [Package Management and Toolchains](../../docs/package-management-and-toolchains.md) and [Development Platforms](../../docs/platforms-and-workflows.md).
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    User["User"]
+    Browser["Browser runtime"]
+    Topic["Frontend Frameworks - Setup Reference"]
+    Api["Application API"]
+    State["Data and UI state"]
+    User -->|"uses"| Browser
+    Browser -->|"renders"| Topic
+    Topic -->|"calls"| Api
+    Api -->|"updates"| State
+```

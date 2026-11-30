@@ -19,3 +19,21 @@
 
 - [Tauri documentation](https://v2.tauri.app/)
 - [Tauri security guide](https://v2.tauri.app/security/)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    User["User"]
+    Ui["Application UI"]
+    Topic["Tauri"]
+    Native["Native platform APIs"]
+    Package["Desktop package"]
+    User -->|"uses"| Ui
+    Ui -->|"runs in"| Topic
+    Topic -->|"bridges to"| Native
+    Native -->|"ships through"| Package
+```

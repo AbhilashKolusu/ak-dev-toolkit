@@ -42,3 +42,21 @@ sum(rate(container_cpu_usage_seconds_total{namespace="production"}[5m])) by (pod
 sum(rate(http_request_duration_seconds_bucket{le="0.5"}[1h]))
 / sum(rate(http_request_duration_seconds_count[1h])) * 100
 ```
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    App["Application"]
+    Instrument["Instrumentation"]
+    Topic["Prometheus + Grafana"]
+    Backend["Telemetry backend"]
+    Alert["Dashboards and alerts"]
+    App -->|"emits"| Instrument
+    Instrument -->|"is configured by"| Topic
+    Topic -->|"sends to"| Backend
+    Backend -->|"drives"| Alert
+```

@@ -142,3 +142,21 @@ Install popular fonts for design and content creation:
 
 Setting up these additional tools and configurations will further enhance your macOS environment for content creation, making it more robust and efficient. Customize based on your specific requirements and preferences.
  ▋
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Host["macOS Windows or Linux"]
+    Manager["Host package manager"]
+    Topic["Additional macOS Setup for Content Creator"]
+    Project["Project dependencies"]
+    Verify["Version and workflow checks"]
+    Host -->|"provides"| Manager
+    Manager -->|"installs"| Topic
+    Topic -->|"supports"| Project
+    Project -->|"is checked by"| Verify
+```

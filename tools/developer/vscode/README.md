@@ -495,3 +495,21 @@ claude "refactor this function for readability"
 - [VS Code Keybinding Reference (macOS)](https://code.visualstudio.com/shortcuts/keyboard-shortcuts-macos.pdf)
 - [GitHub Copilot Docs](https://docs.github.com/en/copilot)
 - [Claude Code Documentation](https://docs.anthropic.com/en/docs/claude-code)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Dev["Developer"]
+    Topic["Visual Studio Code - Code Editor"]
+    Source["Source control"]
+    Checks["Build and tests"]
+    Review["Review workflow"]
+    Dev -->|"uses"| Topic
+    Topic -->|"edits"| Source
+    Source -->|"triggers"| Checks
+    Checks -->|"supports"| Review
+```

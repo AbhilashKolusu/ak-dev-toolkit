@@ -22,3 +22,21 @@ After an administrator grants access, configure the project/environment and use 
 - [Doppler CLI](https://docs.doppler.com/docs/cli)
 - [Doppler security](https://docs.doppler.com/docs/security)
 - [Package Management and Toolchains](../docs/package-management-and-toolchains.md)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Dev["Developer and source"]
+    Topic["Doppler: Managed Application Configuration"]
+    Controls["Security controls"]
+    Ci["CI review"]
+    Release["Approved release"]
+    Dev -->|"adopts"| Topic
+    Topic -->|"configures"| Controls
+    Controls -->|"runs in"| Ci
+    Ci -->|"gates"| Release
+```

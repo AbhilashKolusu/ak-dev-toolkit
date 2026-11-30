@@ -24,3 +24,21 @@ The OpenAI Agents SDK provides a small set of primitives for agents, tools, hand
 - [OpenAI Agents SDK documentation](https://openai.github.io/openai-agents-python/)
 - [SDK source repository](https://github.com/openai/openai-agents-python)
 - [OpenAI agent platform documentation](https://platform.openai.com/docs/guides/agents)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    User["User or event"]
+    Topic["OpenAI Agents SDK"]
+    Model["Model and approved tools"]
+    Review["Human review"]
+    Trace["Evaluation and traces"]
+    User -->|"starts"| Topic
+    Topic -->|"coordinates"| Model
+    Model -->|"returns for"| Review
+    Review -->|"records"| Trace
+```

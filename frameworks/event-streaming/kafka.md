@@ -18,3 +18,21 @@
 ## Start here
 
 - [Apache Kafka documentation](https://kafka.apache.org/documentation/)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Producer["Producer"]
+    Topic["Apache Kafka"]
+    Broker["Durable event broker"]
+    Consumer["Consumer"]
+    Ops["Monitoring"]
+    Producer -->|"publishes through"| Topic
+    Topic -->|"uses"| Broker
+    Broker -->|"delivers to"| Consumer
+    Consumer -->|"reports to"| Ops
+```

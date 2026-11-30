@@ -29,3 +29,21 @@ Updated: November 2026
 
 Agent framework details are split into individual files in [agent-frameworks/README.md](agent-frameworks/README.md).
 Python package and environment choices are summarized in [Package Management and Toolchains](../../docs/package-management-and-toolchains.md). Check model licenses, hardware requirements, and data-processing terms before deployment.
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    App["AI application"]
+    Topic["AI/ML Frameworks - Setup Reference"]
+    Model["Model or data service"]
+    Eval["Evaluation"]
+    Ops["Tracing and operations"]
+    App -->|"integrates"| Topic
+    Topic -->|"uses"| Model
+    Model -->|"is checked by"| Eval
+    Eval -->|"feeds"| Ops
+```

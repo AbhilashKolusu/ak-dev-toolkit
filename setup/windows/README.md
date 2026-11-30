@@ -348,3 +348,21 @@ choco upgrade all -y
 | Gaming | Windows |
 | System administration scripts | PowerShell (Windows) |
 | Shell scripting / automation | WSL2 bash/zsh |
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Host["macOS Windows or Linux"]
+    Manager["Host package manager"]
+    Topic["Windows / WSL2 Developer Setup"]
+    Project["Project dependencies"]
+    Verify["Version and workflow checks"]
+    Host -->|"provides"| Manager
+    Manager -->|"installs"| Topic
+    Topic -->|"supports"| Project
+    Project -->|"is checked by"| Verify
+```

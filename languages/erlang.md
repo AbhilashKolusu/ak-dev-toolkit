@@ -30,3 +30,21 @@ Use Rebar3 or the project-standard build tool and validate OTP compatibility. Ke
 
 - [Erlang documentation](https://www.erlang.org/doc/)
 - [Language catalog](README.md)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Author["Developer"]
+    Source["Source files"]
+    Topic["Erlang"]
+    Deps["Project packages and tools"]
+    Target["Program library or runtime"]
+    Author -->|"writes"| Source
+    Source -->|"uses"| Topic
+    Topic -->|"combines with"| Deps
+    Deps -->|"builds or runs"| Target
+```

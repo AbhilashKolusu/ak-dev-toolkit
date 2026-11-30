@@ -1,166 +1,72 @@
-# Terraform
+# Terraform and Infrastructure as Code
 
-**Category:** [Cloud setup index](README.md)
+Terraform describes infrastructure through configuration, provider plugins, state, and plans. Review plans before changes; state files and provider credentials are sensitive operational assets.
 
-## Install
-
-```bash
-brew install terraform             # macOS
-brew install terragrunt            # DRY wrapper
-brew install tfsec                 # security scanner
-brew install infracost             # cost estimation
-
-## or via tfenv (manage multiple versions)
-brew install tfenv
-tfenv install 1.10.0
-tfenv use 1.10.0
-
-terraform --version
+<!-- architecture-diagram-checked: conceptual flow, short labels, unique ids -->
+```mermaid
+flowchart LR
+    Code["Versioned IaC configuration"] -->|"selects"| Provider["Pinned provider plugins"]
+    Provider -->|"reads desired state"| Config["Variables and modules"]
+    Config -->|"compares with"| State["Protected state"]
+    State -->|"produces"| Plan["Reviewable plan"]
+    Plan -->|"requires approval before"| Apply["Controlled deployment"]
+    Apply -->|"updates"| Cloud["AWS Azure or Google Cloud"]
 ```
 
-## Core commands
+## What Terraform is for
+
+- Describe cloud resources and relationships in version-controlled configuration.
+- Reuse modules and provider plugins across teams and environments.
+- Preview proposed changes and review them in code review or CI.
+- Keep deployed infrastructure aligned with declared configuration.
+
+Terraform is not a cloud provider CLI or a replacement for cloud IAM. Provider credentials authorize API calls; Terraform state records resource mappings and may contain sensitive values.
+
+## Install and initialize
+
+Install Terraform using the [official installation guide](https://developer.hashicorp.com/terraform/install). Keep the selected version aligned with the repository's `required_version` and CI toolchain. Pin provider versions in the configuration and review provider upgrades.
+
+Typical local quality checks:
 
 ```bash
-## Initialize (download providers)
-terraform init
-terraform init -upgrade           # upgrade providers
-
-## Plan (preview changes)
-terraform plan
-terraform plan -out=tfplan        # save plan to file
-
-## Apply
-terraform apply
-terraform apply tfplan            # apply saved plan
-terraform apply -auto-approve     # skip confirmation (CI)
-
-## Destroy
-terraform destroy
-terraform destroy -target aws_instance.web
-
-## State management
-terraform state list              # list resources in state
-terraform state show aws_s3_bucket.main
-terraform state mv old_name new_name
-terraform state rm aws_instance.removed
-
-## Format and validate
-terraform fmt                     # auto-format .tf files
-terraform fmt -recursive          # all subdirectories
+terraform version
+terraform fmt -check -recursive
+terraform init -backend=false
 terraform validate
-
-## Import existing resource
-terraform import aws_s3_bucket.mybucket my-existing-bucket
-
-## Workspace (environments)
-terraform workspace list
-terraform workspace new staging
-terraform workspace select prod
 ```
 
-## Basic structure
+For a configured backend, follow the repository's documented initialization process instead of changing backend settings casually. `terraform plan` can contact providers and read account data; run it only with approved credentials and expected workspace/backend.
 
-```
+## Project layout
+
+```text
 infra/
+├── versions.tf
+├── providers.tf
 ├── main.tf
 ├── variables.tf
 ├── outputs.tf
-├── versions.tf
-├── terraform.tfvars
 └── modules/
-    └── vpc/
-        ├── main.tf
-        ├── variables.tf
-        └── outputs.tf
 ```
 
-**`versions.tf`**:
+Use the structure your team already supports. `terraform.tfvars`, state files, backend configuration, and generated plans can contain sensitive data; do not commit them unless they are specifically designed to be safe and reviewed.
 
-```hcl
-terraform {
-  required_version = ">= 1.10"
+## Provider and state responsibilities
 
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 5.0"
-    }
-  }
+| Component | Purpose | Safe practice |
+|---|---|---|
+| Provider plugin | Translates configuration into provider API operations | Pin versions and review changelogs. |
+| Backend | Stores shared state and may coordinate locking | Use an approved encrypted backend with access control and recovery. |
+| Module | Packages reusable infrastructure patterns | Pin external modules and inspect their source and version. |
+| Plan | Shows expected changes based on current state | Review identity, scope, cost, replacement, and deletion effects. |
+| Apply | Performs infrastructure changes | Require explicit approval and an appropriate deployment identity. |
 
-  backend "s3" {
-    bucket         = "my-terraform-state"
-    key            = "prod/terraform.tfstate"
-    region         = "us-east-1"
-    encrypt        = true
-    dynamodb_table = "terraform-locks"
-  }
-}
+Use separate state and permissions for distinct environments. Avoid using broad administrator credentials for day-to-day planning.
 
-provider "aws" {
-  region  = var.region
-  profile = var.aws_profile
-}
-```
+## Multi-cloud provider links
 
-**`variables.tf`**:
-
-```hcl
-variable "region" {
-  description = "AWS region"
-  type        = string
-  default     = "us-east-1"
-}
-
-variable "environment" {
-  description = "Environment name"
-  type        = string
-  validation {
-    condition     = contains(["dev", "staging", "prod"], var.environment)
-    error_message = "Environment must be dev, staging, or prod."
-  }
-}
-
-variable "common_tags" {
-  description = "Common tags for all resources"
-  type        = map(string)
-  default     = {}
-}
-```
-
-**`main.tf`** example:
-
-```hcl
-module "vpc" {
-  source  = "terraform-aws-modules/vpc/aws"
-  version = "~> 5.0"
-
-  name = "${var.environment}-vpc"
-  cidr = "10.0.0.0/16"
-
-  azs             = ["us-east-1a", "us-east-1b", "us-east-1c"]
-  private_subnets = ["10.0.1.0/24", "10.0.2.0/24", "10.0.3.0/24"]
-  public_subnets  = ["10.0.101.0/24", "10.0.102.0/24", "10.0.103.0/24"]
-
-  enable_nat_gateway = true
-  single_nat_gateway = var.environment != "prod"
-
-  tags = var.common_tags
-}
-
-resource "aws_s3_bucket" "app" {
-  bucket = "${var.environment}-myapp-assets"
-
-  tags = merge(var.common_tags, {
-    Name = "App Assets"
-  })
-}
-
-resource "aws_s3_bucket_versioning" "app" {
-  bucket = aws_s3_bucket.app.id
-  versioning_configuration {
-    status = "Enabled"
-  }
-}
-```
-
----
+- [AWS](aws/README.md)
+- [Azure](azure/README.md)
+- [Google Cloud](gcp/README.md)
+- [Terraform language and CLI documentation](https://developer.hashicorp.com/terraform/docs)
+- [OpenTofu](https://opentofu.org/docs/) is a separate open-source project; check compatibility before switching.

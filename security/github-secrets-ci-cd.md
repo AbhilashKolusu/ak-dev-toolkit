@@ -31,3 +31,21 @@ Pin third-party actions to reviewed immutable references when practical, and ins
 For cloud deployments, prefer workload identity/OIDC over a long-lived cloud key when the provider and workflow support it. Use a dedicated secret manager for shared runtime secrets rather than copying production values into repository settings.
 
 See [GitHub's Actions security guidance](https://docs.github.com/actions/security-guides), [local environment files](env-files-never-commit.md), and the [package/toolchain guide](../docs/package-management-and-toolchains.md).
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Dev["Developer and source"]
+    Topic["GitHub Secrets for CI/CD"]
+    Controls["Security controls"]
+    Ci["CI review"]
+    Release["Approved release"]
+    Dev -->|"adopts"| Topic
+    Topic -->|"configures"| Controls
+    Controls -->|"runs in"| Ci
+    Ci -->|"gates"| Release
+```

@@ -22,3 +22,21 @@ Agno provides agent-building components and a platform/runtime for serving and m
 
 - [Agno documentation](https://docs.agno.com/)
 - [Agno source repository](https://github.com/agno-agi/agno)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    User["User or event"]
+    Topic["Agno"]
+    Model["Model and approved tools"]
+    Review["Human review"]
+    Trace["Evaluation and traces"]
+    User -->|"starts"| Topic
+    Topic -->|"coordinates"| Model
+    Model -->|"returns for"| Review
+    Review -->|"records"| Trace
+```

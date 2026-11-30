@@ -17,3 +17,21 @@ AutoGen was a framework for multi-agent applications and human/agent collaborati
 - [Archived AutoGen repository and archive notice](https://github.com/microsoft/autogen)
 - [AutoGen documentation](https://microsoft.github.io/autogen/)
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    User["User or event"]
+    Topic["AutoGen - Archived"]
+    Model["Model and approved tools"]
+    Review["Human review"]
+    Trace["Evaluation and traces"]
+    User -->|"starts"| Topic
+    Topic -->|"coordinates"| Model
+    Model -->|"returns for"| Review
+    Review -->|"records"| Trace
+```

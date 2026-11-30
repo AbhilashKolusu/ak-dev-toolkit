@@ -18,3 +18,21 @@
 ## Start here
 
 - [Temporal documentation](https://docs.temporal.io/)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Trigger["Trigger or schedule"]
+    Topic["Temporal"]
+    Activity["Workflow activities"]
+    State["Durable state"]
+    Ops["Monitoring and recovery"]
+    Trigger -->|"starts"| Topic
+    Topic -->|"coordinates"| Activity
+    Activity -->|"records"| State
+    State -->|"supports"| Ops
+```

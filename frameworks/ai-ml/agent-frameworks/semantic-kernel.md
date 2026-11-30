@@ -23,3 +23,21 @@ Semantic Kernel connects model capabilities with existing application code throu
 - [Semantic Kernel overview](https://learn.microsoft.com/en-us/semantic-kernel/overview/)
 - [Semantic Kernel source repository](https://github.com/microsoft/semantic-kernel)
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    User["User or event"]
+    Topic["Semantic Kernel"]
+    Model["Model and approved tools"]
+    Review["Human review"]
+    Trace["Evaluation and traces"]
+    User -->|"starts"| Topic
+    Topic -->|"coordinates"| Model
+    Model -->|"returns for"| Review
+    Review -->|"records"| Trace
+```

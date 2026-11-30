@@ -561,3 +561,21 @@ xargs                                # Build commands from stdin
 - [DigitalOcean Tutorials](https://www.digitalocean.com/community/tutorials) - Practical guides
 - [Arch Wiki](https://wiki.archlinux.org/) - Comprehensive Linux documentation
 - [SystemD Documentation](https://www.freedesktop.org/software/systemd/man/)
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Host["macOS Windows or Linux"]
+    Manager["Host package manager"]
+    Topic["Linux Essentials for Developers"]
+    Project["Project dependencies"]
+    Verify["Version and workflow checks"]
+    Host -->|"provides"| Manager
+    Manager -->|"installs"| Topic
+    Topic -->|"supports"| Project
+    Project -->|"is checked by"| Verify
+```

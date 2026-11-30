@@ -84,3 +84,21 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
 ```
 
 ---
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    User["User"]
+    Browser["Browser runtime"]
+    Topic["Next.js App Router"]
+    Api["Application API"]
+    State["Data and UI state"]
+    User -->|"uses"| Browser
+    Browser -->|"renders"| Topic
+    Topic -->|"calls"| Api
+    Api -->|"updates"| State
+```

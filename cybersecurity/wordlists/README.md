@@ -182,3 +182,21 @@ mentalist
     ├── xss.txt
     └── lfi.txt
 ```
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Scope["Authorized isolated scope"]
+    Topic["Wordlists Reference"]
+    Data["Synthetic or approved data"]
+    Review["Defensive review"]
+    Cleanup["Evidence handling and cleanup"]
+    Scope -->|"limits"| Topic
+    Topic -->|"uses"| Data
+    Data -->|"supports"| Review
+    Review -->|"ends with"| Cleanup
+```

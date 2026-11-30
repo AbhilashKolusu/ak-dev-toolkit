@@ -28,3 +28,21 @@ LangGraph models a workflow as **state, nodes, and edges**. It is a low-level or
 - [Human-in-the-loop](https://docs.langchain.com/oss/python/langgraph/interrupts)
 
 Follow the docs for install commands and current API usage.
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    User["User or event"]
+    Topic["LangGraph"]
+    Model["Model and approved tools"]
+    Review["Human review"]
+    Trace["Evaluation and traces"]
+    User -->|"starts"| Topic
+    Topic -->|"coordinates"| Model
+    Model -->|"returns for"| Review
+    Review -->|"records"| Trace
+```

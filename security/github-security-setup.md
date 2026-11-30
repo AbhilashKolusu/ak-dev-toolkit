@@ -14,3 +14,21 @@
 4. Enable secret scanning
 
 ---
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    Dev["Developer and source"]
+    Topic["GitHub Security Setup"]
+    Controls["Security controls"]
+    Ci["CI review"]
+    Release["Approved release"]
+    Dev -->|"adopts"| Topic
+    Topic -->|"configures"| Controls
+    Controls -->|"runs in"| Ci
+    Ci -->|"gates"| Release
+```

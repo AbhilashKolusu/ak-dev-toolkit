@@ -36,3 +36,21 @@ cd my-app && npm install && npm run dev
 ```
 
 ---
+
+## Architecture at a glance
+
+This conceptual diagram shows how this guide topic fits into a typical development or operations workflow; it is not a deployment blueprint.
+
+<!-- architecture diagram checked: short labels, unique ids, and valid flowchart syntax -->
+```mermaid
+flowchart LR
+    User["User"]
+    Browser["Browser runtime"]
+    Topic["Svelte 5 + SvelteKit"]
+    Api["Application API"]
+    State["Data and UI state"]
+    User -->|"uses"| Browser
+    Browser -->|"renders"| Topic
+    Topic -->|"calls"| Api
+    Api -->|"updates"| State
+```
