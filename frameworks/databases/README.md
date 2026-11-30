@@ -1,6 +1,19 @@
 # Databases & ORMs — Setup & Reference
 
-Updated: April 2026
+Updated: November 2026
+
+> **Version note:** ORM commands and hosted-service offerings change. Use the current official docs and keep database migrations under version control.
+
+Choose the data store from access patterns, consistency, operations, and recovery requirements. Start with PostgreSQL for general relational workloads and SQLite for embedded/local use; add Redis, a vector index, or an analytical database only when measurements or product requirements justify it.
+
+| Tool | Official guide |
+|---|---|
+| PostgreSQL | [PostgreSQL docs](https://www.postgresql.org/docs/) |
+| Prisma | [Prisma docs](https://www.prisma.io/docs) |
+| Drizzle | [Drizzle docs](https://orm.drizzle.team/docs/overview) |
+| SQLAlchemy | [SQLAlchemy docs](https://docs.sqlalchemy.org/) |
+| DuckDB | [DuckDB docs](https://duckdb.org/docs/) |
+| pgvector | [pgvector](https://github.com/pgvector/pgvector) |
 
 ---
 

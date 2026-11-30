@@ -1,6 +1,17 @@
 # CSS & UI Frameworks — Setup & Reference
 
-Updated: April 2026
+Updated: November 2026
+
+> **Version note:** Component APIs and framework integrations change. Check the current library documentation and accessibility guidance before adopting a component package.
+
+| Tool | Official guide |
+|---|---|
+| Tailwind CSS | [Tailwind docs](https://tailwindcss.com/docs) |
+| shadcn/ui | [shadcn/ui docs](https://ui.shadcn.com/docs) |
+| Radix UI | [Radix Primitives](https://www.radix-ui.com/primitives/docs/overview/introduction) |
+| Motion for React | [Motion docs](https://motion.dev/docs/react) |
+| Mantine | [Mantine docs](https://mantine.dev/) |
+| Material UI | [MUI docs](https://mui.com/material-ui/getting-started/) |
 
 ---
 

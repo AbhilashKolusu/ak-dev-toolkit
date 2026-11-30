@@ -14,45 +14,37 @@ LLM-Ops extends MLOps principles to large language models. It covers:
 
 ## Architecture
 
+```mermaid
+flowchart TB
+    User[User or application] --> App[Application / agent workflow]
+    App --> Guard[Policy, validation, and tool permissions]
+    Guard --> Gateway[Optional model gateway / router]
+    Gateway --> Hosted[Hosted model API]
+    Gateway --> Local[Local inference runtime]
+    Hosted --> App
+    Local --> App
+    App --> Tools[Approved external tools]
+    Tools --> App
+    App --> Validate[Output validation and safety checks]
+    Validate --> User
+    App --> Telemetry[Tracing · evaluation · cost · latency]
+    Gateway --> Telemetry
+    Tools --> Telemetry
 ```
-┌──────────────────────────────────────────────────────┐
-│                  Application Layer                    │
-│         (Your App / API / Agent Workflows)            │
-└──────────────────┬───────────────────────────────────┘
-                   │
-┌──────────────────▼───────────────────────────────────┐
-│               LLM Gateway / Router                    │
-│    (LiteLLM / PortKey / OpenRouter / Custom)         │
-│  - Model routing    - Cost tracking    - Fallbacks   │
-└──────────────────┬───────────────────────────────────┘
-                   │
-        ┌──────────┴──────────┐
-        │                     │
-┌───────▼───────┐    ┌────────▼────────┐
-│  Cloud APIs   │    │  Local Models   │
-│  Claude 4.6   │    │  Ollama:        │
-│  GPT-4o       │    │  qwen2.5-coder  │
-│  Gemini 2.0   │    │  llama3.3:70b   │
-└───────────────┘    └─────────────────┘
-        │                     │
-┌───────▼─────────────────────▼────────┐
-│           Observability Layer         │
-│   LangSmith / Langfuse / Helicone    │
-│   - Traces  - Evals  - Cost tracking │
-└──────────────────────────────────────┘
-```
+
+Keep the gateway optional: a single provider SDK may be simpler for a small application. Add a gateway when routing, budgets, policy, or provider abstraction has measurable value.
 
 ## Tools Coverage
 
 | Category | Tools |
 |----------|-------|
-| **LLM Gateway** | LiteLLM, PortKey, OpenRouter |
+| **LLM Gateway** | LiteLLM, Portkey, OpenRouter |
 | **Prompt Management** | Langfuse, PromptLayer, LangChain Hub |
 | **Observability** | LangSmith, Langfuse, Helicone, OpenLLMetry |
 | **Local Inference** | Ollama, vLLM, llama.cpp, LM Studio |
 | **RAG** | Chroma, Qdrant, pgvector, LlamaIndex |
 | **Evaluation** | RAGAS, TruLens, DeepEval, PromptBench |
-| **Fine-tuning** | Unsloth, Axolotl, Modal, Together AI |
+| **Fine-tuning** | Hugging Face PEFT / TRL, Unsloth, Axolotl |
 | **Vector Search** | Pinecone, Weaviate, Milvus |
 
 ## Quick Start
@@ -223,14 +215,17 @@ python scripts/eval_pipeline.py \
   --compare-to prompts/code_reviewer_v1.yaml
 ```
 
-## Model Selection Guide (2026)
+## Model selection checklist
 
-| Use Case | Best Model | Notes |
-|----------|-----------|-------|
-| Complex reasoning | `claude-opus-4-6` | Extended thinking for hard problems |
-| Code generation | `claude-sonnet-4-6` | Best code quality |
-| Fast responses | `claude-haiku-4-5` | <1s, good for real-time |
-| Privacy-sensitive | `ollama/qwen2.5-coder` | Data never leaves machine |
-| Long documents | `claude-sonnet-4-6` | 200k context |
-| Embeddings | `nomic-embed-text` | Free via Ollama |
-| Structured output | `claude-sonnet-4-6` | Reliable JSON |
+Model names and capabilities change quickly. Select a model using current provider documentation and a representative evaluation set rather than a static "best model" table.
+
+| Dimension | Questions |
+|----------|-----------|
+| Quality | Does it pass task-specific correctness and safety evaluations? |
+| Latency and throughput | Does it meet p95 latency and concurrency targets? |
+| Cost | What are end-to-end costs, including retries, tools, and context? |
+| Privacy | Where are prompts and outputs processed, retained, and logged? |
+| Portability | Can the app switch models without changing business logic? |
+| Reliability | How are timeouts, rate limits, retries, and degraded modes handled? |
+
+> Examples elsewhere in this guide may contain older model IDs. Verify availability, license, privacy terms, context limits, and hardware requirements before copying a model identifier into a project.

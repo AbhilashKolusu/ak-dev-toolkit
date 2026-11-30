@@ -4,23 +4,20 @@
 
 ## The Three Pillars
 
+```mermaid
+flowchart LR
+    App[Application] --> OTel[OpenTelemetry instrumentation]
+    OTel --> Collector[Collector: receive · process · export]
+    Collector --> Logs[Logs]
+    Collector --> Metrics[Metrics]
+    Collector --> Traces[Traces]
+    Logs --> Backend[Chosen observability backend]
+    Metrics --> Backend
+    Traces --> Backend
+    Backend --> Action[Dashboards · alerts · investigation]
 ```
-┌──────────────┬───────────────────┬─────────────────┐
-│    LOGS      │     METRICS       │    TRACES       │
-│              │                   │                 │
-│ What happened│ How is it behaving│ Why is it slow? │
-│ at a point   │ over time?        │ Where is the    │
-│ in time?     │ (counters, gauges │ bottleneck?     │
-│              │  histograms)      │                 │
-│ Tools:       │ Tools:            │ Tools:          │
-│ ELK, Loki,   │ Prometheus,       │ Jaeger, Zipkin, │
-│ CloudWatch   │ Datadog, InfluxDB │ Tempo, OTEL     │
-└──────────────┴───────────────────┴─────────────────┘
-                          │
-                          ▼
-              OpenTelemetry (OTEL)
-         Standard instrumentation for all three
-```
+
+Instrument with stable semantic conventions where possible, then choose a backend based on retention, query needs, access controls, and operating cost.
 
 ## OpenTelemetry — The Standard
 

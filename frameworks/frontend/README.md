@@ -1,10 +1,22 @@
 # Frontend Frameworks — Setup & Reference
 
-Updated: April 2026
+Updated: November 2026
+
+> **Version note:** The examples below illustrate common patterns, not a promise that every snippet matches the latest release. For new projects, start with the framework's current official guide and generated defaults.
+
+| Framework | Official starting point |
+|---|---|
+| Next.js | [Next.js docs](https://nextjs.org/docs) |
+| React | [React docs](https://react.dev/learn) |
+| Vue | [Vue docs](https://vuejs.org/guide/) |
+| Svelte / SvelteKit | [Svelte docs](https://svelte.dev/docs) |
+| Astro | [Astro docs](https://docs.astro.build/) |
+| Angular | [Angular docs](https://angular.dev/overview) |
+| Vite | [Vite docs](https://vite.dev/guide/) |
 
 ---
 
-## Next.js 15
+## Next.js (App Router)
 
 **Best for**: Full-stack React apps, SSR, ISR, API routes, App Router.
 
@@ -35,7 +47,7 @@ public/
 next.config.ts
 ```
 
-**Key features in Next.js 15**:
+**Key concepts in this Next.js 15 reference**:
 - React 19 support
 - Turbopack stable (10x faster builds)
 - Partial Prerendering (PPR)
@@ -138,7 +150,7 @@ function TodoList({ todos, addTodo }) {
 
 ---
 
-## Vue 3.5
+## Vue 3
 
 **Best for**: Progressive enhancement, gradual adoption, Composition API.
 
@@ -212,7 +224,7 @@ cd my-app && npm install && npm run dev
 
 ---
 
-## Astro 5
+## Astro
 
 **Best for**: Content-heavy sites, blogs, marketing, islands architecture.
 
@@ -258,7 +270,7 @@ export const collections = { blog }
 
 ---
 
-## Angular 19
+## Angular
 
 **Best for**: Enterprise SPAs, large teams, strict TypeScript.
 
@@ -268,7 +280,7 @@ ng new my-app --routing --style scss
 cd my-app && ng serve
 ```
 
-**Angular 19 features**:
+**Angular 19 APIs in this example**:
 - Standalone components (no NgModule)
 - Signal-based reactivity
 - Zoneless change detection

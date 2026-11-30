@@ -1,7 +1,9 @@
 # Node.js Setup — nvm, pnpm, Version Management
 
 Complete Node.js environment setup for developers.
-Updated: April 2026.
+Updated: November 2026.
+
+For production, use an Active or Maintenance LTS release; the [official release schedule](https://nodejs.org/en/about/previous-releases) is authoritative. Node.js 26 is currently LTS. Use the latest patch of the chosen supported major and pin the major in each project.
 
 ---
 
@@ -10,26 +12,25 @@ Updated: April 2026.
 nvm lets you install and switch between multiple Node.js versions.
 
 ```bash
-# Install nvm
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+# Install nvm using its official installation instructions:
+# https://github.com/nvm-sh/nvm#installing-and-updating
 
 # Reload shell
 source ~/.zshrc   # or source ~/.bashrc
 
 # Install versions
-nvm install --lts              # Latest LTS (v22.x)
+nvm install --lts              # Latest LTS
 nvm install node               # Latest current release
-nvm install 20                 # Specific major version
-nvm install 18.20.4            # Specific version
+nvm install 26                 # Current LTS major (as of November 2026)
 
 # Switch versions
 nvm use --lts
-nvm use 20
+nvm use 26
 nvm use node
 
 # Set default
 nvm alias default lts/*        # Always use latest LTS
-nvm alias default 22           # Or pin to major version
+nvm alias default 26           # Or pin to current LTS major
 
 # List versions
 nvm ls                         # Installed
@@ -40,7 +41,7 @@ nvm ls-remote --lts            # LTS releases only
 nvm use                        # auto-detects .nvmrc in current dir
 
 # Per-project .nvmrc
-echo "22" > .nvmrc
+echo "26" > .nvmrc
 nvm use
 ```
 
@@ -48,7 +49,7 @@ nvm use
 
 ```bash
 # .envrc in project root
-use node 22
+use node 26
 ```
 
 ---
@@ -58,12 +59,9 @@ use node 22
 ### pnpm (Recommended — fast, disk efficient)
 
 ```bash
-# Install
-npm install -g pnpm
-
-# Enable via corepack (built into Node 16+)
-corepack enable pnpm
-corepack prepare pnpm@latest --activate
+# Prefer a project-pinned package manager (for example, `packageManager` in package.json).
+# Install using the package manager's current official instructions:
+# https://pnpm.io/installation
 
 # Commands
 pnpm install                   # Install dependencies
@@ -131,9 +129,7 @@ yarn dlx create-next-app
 # TypeScript
 npm install -g typescript ts-node tsx
 
-# AI / Dev tools
-npm install -g @anthropic-ai/claude-code
-npm install -g vercel
+# Keep command-line tools project-local when practical; use each tool's official install guide.
 
 # Linting & formatting
 npm install -g eslint prettier

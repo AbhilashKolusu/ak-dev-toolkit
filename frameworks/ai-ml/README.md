@@ -1,10 +1,20 @@
 # AI/ML Frameworks — Setup & Reference
 
-Updated: April 2026
+Updated: November 2026
+
+> **Version and model note:** The package versions and model identifiers in snippets are examples and may be outdated, renamed, gated, or unavailable for your hardware/provider. Verify model cards, provider documentation, licenses, and framework release notes before use. Pin dependencies and record the model/version used in reproducible experiments.
+
+| Need | Starting point |
+|---|---|
+| Deep learning | [PyTorch docs](https://pytorch.org/docs/stable/index.html) |
+| Models and datasets | [Hugging Face docs](https://huggingface.co/docs) |
+| Agent workflows | [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) · [Pydantic AI](https://ai.pydantic.dev/) |
+| Local inference | [Ollama](https://docs.ollama.com/) · [vLLM](https://docs.vllm.ai/) |
+| Evaluate and trace | [MLflow](https://mlflow.org/docs/latest/index.html) · [Langfuse](https://langfuse.com/docs) |
 
 ---
 
-## PyTorch 2.6
+## PyTorch
 
 **Best for**: Deep learning research, model training, fine-tuning.
 
@@ -144,7 +154,7 @@ trainer.save_model()
 
 ---
 
-## LangChain 0.3
+## LangChain
 
 **Best for**: LLM application development, chains, agents, RAG pipelines.
 
@@ -222,7 +232,7 @@ result = app.invoke({"messages": [HumanMessage(content="Search for latest AI new
 
 ---
 
-## LlamaIndex 0.11
+## LlamaIndex
 
 **Best for**: Document ingestion, RAG, structured data queries.
 
@@ -361,17 +371,19 @@ wandb.finish()
 
 ---
 
-## Recommended ML Stack (2026)
+## ML and AI stack by task
 
 | Task | Tool |
 |---|---|
-| Deep learning | PyTorch 2.6 + Lightning |
-| LLM fine-tuning | Hugging Face + PEFT + TRL |
-| LLM applications | LangChain / LlamaIndex |
-| Traditional ML | scikit-learn + XGBoost |
-| Experiment tracking | MLflow or W&B |
-| Data processing | Pandas + Polars |
-| GPU acceleration | CUDA or Apple MPS |
-| Model serving | FastAPI + Triton / vLLM |
-| Local inference | Ollama + vLLM |
-| Vector database | Qdrant / Chroma / pgvector |
+| Deep learning | PyTorch or JAX |
+| Model and dataset ecosystem | Hugging Face Transformers and Datasets |
+| Fine-tuning | PEFT / TRL; validate hardware and licensing |
+| Agent workflows | LangGraph or Pydantic AI; use a provider SDK directly for simpler cases |
+| Traditional ML | scikit-learn and XGBoost |
+| Experiment tracking / evaluation | MLflow, Weights & Biases, Promptfoo |
+| Data processing / analytics | Polars, Pandas, DuckDB |
+| Model serving | vLLM for suitable GPU workloads; managed endpoints or API providers where appropriate |
+| Local inference | Ollama or LM Studio for local development; validate model and hardware constraints |
+| Retrieval storage | PostgreSQL with pgvector or a dedicated vector store when justified |
+
+Review current provider and framework releases; model quality, licensing, hardware support, and APIs shift faster than this category list.

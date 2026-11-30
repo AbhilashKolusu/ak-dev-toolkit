@@ -10,24 +10,18 @@ Platform Engineering is the practice of building self-service infrastructure and
 
 ## Key Concepts
 
+```mermaid
+flowchart TB
+    Developer[Developer needs] --> Portal[Developer portal / service catalog]
+    Portal --> Path[Golden path and service template]
+    Path --> API[Self-service APIs and workflows]
+    API --> Platform[Infrastructure · CI/CD · identity · secrets]
+    Platform --> Service[Running service]
+    Service --> Signals[Ownership · health · cost · security scorecards]
+    Signals --> Portal
 ```
-Developer Experience
-        │
-        ▼
-┌───────────────────────────────────────────┐
-│         Internal Developer Portal         │
-│    (Backstage / Port / Cortex / Roadie)   │
-├───────────────────────────────────────────┤
-│              Golden Paths                 │
-│  Templates for: APIs, Workers, ML models  │
-├───────────────────────────────────────────┤
-│          Self-Service Primitives          │
-│  Deploy  │  Scale  │  Observe  │  Secure  │
-├───────────────────────────────────────────┤
-│         Abstraction Layer                 │
-│  Kubernetes + Terraform + CI/CD + Secrets │
-└───────────────────────────────────────────┘
-```
+
+Treat the platform as a product: measure onboarding friction, lead time, reliability, and developer satisfaction before adding abstractions.
 
 ## Modules
 

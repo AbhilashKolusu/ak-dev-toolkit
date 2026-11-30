@@ -1,7 +1,9 @@
 # Setup Guides — Index
 
 Environment setup for all platforms and toolchains.
-Updated: April 2026.
+Updated: November 2026.
+
+Start with the [language guide](../languages/README.md) to choose a runtime, then use the corresponding setup page. Version numbers move quickly; use a version manager and follow each runtime's official support schedule instead of copying a fixed version from an old snippet.
 
 ---
 
@@ -18,6 +20,18 @@ Updated: April 2026.
 | [Docker](docker/README.md) | Docker Desktop, Compose, common images |
 | [Cloud CLI](cloud/README.md) | AWS CLI, GCP CLI, Azure CLI, Terraform |
 
+## Reproducible runtime setup
+
+```mermaid
+flowchart LR
+    OS[Operating system] --> Manager[Version manager]
+    Manager --> Runtime[Supported language runtime]
+    Runtime --> Project[Project-local dependency manifest + lockfile]
+    Project --> Verify[Tests + lint + build]
+```
+
+Consider a project-aware manager such as [mise](https://mise.jdx.dev/) for coordinating multiple language tools. Use the project's own package manager and lockfile, and do not install global packages when a project-local dependency is available.
+
 ---
 
 ## Quick One-Line Installs
@@ -26,10 +40,10 @@ Updated: April 2026.
 # macOS — Homebrew
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-# Node (nvm)
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+# Node.js — use the current Active or Maintenance LTS release
+# Install instructions: https://nodejs.org/en/download
 
-# Python (uv — fast Python package manager)
+# Python (uv — Python package and project manager)
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # Rust

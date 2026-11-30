@@ -1,7 +1,34 @@
 # AI Tools — Complete Reference & Setup Guide
 
 A comprehensive guide to AI tools for coding, automation, local inference, and agentic workflows.
-Updated: April 2026.
+Updated: November 2026.
+
+> **Fast-moving field:** Product features, model names, SDKs, pricing, and CLI commands change frequently. Treat model IDs and commands below as examples; verify current vendor docs and release notes before use. Never paste production credentials into prompts, source files, or shared settings.
+
+## Current landscape
+
+| Need | Examples to evaluate | Check before adopting |
+|---|---|---|
+| AI coding assistant | GitHub Copilot, Claude Code, Cursor, Windsurf, Gemini CLI, OpenAI Codex CLI, Aider | Repository access, command permissions, data retention, review workflow |
+| Python agent framework | LangGraph, Pydantic AI, CrewAI | State, retries, human approval, tracing, provider portability |
+| TypeScript agent framework | Mastra, LangGraph.js, provider SDKs | Runtime support, tool contracts, durable execution |
+| Tool interoperability | [Model Context Protocol](https://modelcontextprotocol.io/) | Server identity, least privilege, data exposure, transport security |
+| Local inference | Ollama, LM Studio, vLLM | Hardware, model license, context size, throughput |
+| Evaluation and tracing | Langfuse, LangSmith, MLflow, Promptfoo | Dataset quality, privacy, reproducible evaluation |
+
+```mermaid
+flowchart LR
+    Developer[Developer + repository] --> Assistant[AI assistant]
+    Assistant --> Context[Approved context and tools]
+    Context --> Model[Hosted or local model]
+    Model --> Assistant
+    Assistant --> Diff[Proposed change]
+    Diff --> Review[Human review + tests + security checks]
+    Review -->|Approved| Merge[Version control]
+    Review -->|Revise| Assistant
+```
+
+Choose a workflow with clear permission boundaries and human review. See [LLM-Ops](../llm-ops/README.md) for runtime evaluation and observability.
 
 ---
 
@@ -48,16 +75,13 @@ claude mcp serve
 - Extended thinking (Opus 4.6)
 - Background agents via SDK
 
-**Config** (`~/.claude/settings.json`):
+**Config** (`~/.claude/settings.json`); keep credentials in a secure environment variable or approved secret manager:
 ```json
 {
   "model": "claude-sonnet-4-6",
   "permissions": {
-    "allow": ["Bash", "Edit", "Write"],
+    "allow": [],
     "deny": []
-  },
-  "env": {
-    "ANTHROPIC_API_KEY": "sk-ant-..."
   }
 }
 ```

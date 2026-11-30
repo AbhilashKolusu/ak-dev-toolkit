@@ -1,7 +1,9 @@
 # Python Setup — pyenv, uv, Virtual Environments
 
 Complete Python environment setup for developers.
-Updated: April 2026.
+Updated: November 2026.
+
+Python 3.15 is in bugfix support and 3.14 is also actively maintained. For a new project, select the newest release supported by the libraries and deployment target you need; verify the current [Python release lifecycle](https://www.python.org/downloads/) rather than assuming every package supports the newest interpreter immediately.
 
 ---
 
@@ -32,10 +34,10 @@ source ~/.zshrc
 pyenv install --list
 pyenv install --list | grep "3.13"
 
-# Install versions
-pyenv install 3.13.2
-pyenv install 3.12.9
-pyenv install 3.11.11
+# Install supported versions (check available patch releases with `pyenv install --list`)
+pyenv install 3.15
+pyenv install 3.14
+pyenv install 3.13
 
 # Set versions
 pyenv global 3.13.2            # System-wide default
@@ -222,7 +224,7 @@ layout uv
 name = "my-project"
 version = "0.1.0"
 description = "My Python project"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.115.0",
     "uvicorn[standard]>=0.32.0",
@@ -250,7 +252,7 @@ build-backend = "hatchling.build"
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py313"
 extend-select = ["I", "N", "UP", "ANN", "S", "B", "C4", "ERA"]
 ignore = ["ANN101", "ANN102"]
 
@@ -400,13 +402,13 @@ uv publish
 
 | Version | Status | Notes |
 |---|---|---|
-| 3.13 | Active | Latest, `t` free-threading builds |
-| 3.12 | Active | `@override`, `f-string` improvements |
-| 3.11 | Active | 10-60% faster than 3.10 |
-| 3.10 | Security only | `match` statement |
-| 3.9 | End of life | EOL Oct 2025 |
+| 3.15 | Bugfix support | Choose when your dependency and deployment matrix supports it |
+| 3.14 | Bugfix support | Current stable alternative with broadening ecosystem support |
+| 3.13 | Security support | Still maintained; check package compatibility |
+| 3.12 / 3.11 | Security support | Keep only when required by dependencies or deployment targets |
+| 3.10 and earlier | End of life | Upgrade; unsupported runtimes no longer receive normal fixes |
 
-**Always use 3.12+ for new projects.**
+Use a project-level runtime pin and test the exact interpreter in CI. See the [official release table](https://www.python.org/downloads/) for current maintenance states.
 
 ---
 

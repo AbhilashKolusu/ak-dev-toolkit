@@ -1,6 +1,8 @@
-# DevSecOps — Security Shifted Left
+# DevSecOps — Security in the Delivery Lifecycle
 
 > Integrate security at every stage of the development lifecycle, not just at the end.
+>
+> Use these checks on systems and repositories you own or are authorized to assess. Tool behavior, rules, and licensing vary; review current official docs and tune checks to your threat model.
 
 ## DevSecOps Maturity Model
 
@@ -14,49 +16,16 @@ Level 5: Predictive      → AI-driven threat detection, zero-trust
 
 ## Pipeline Security Gates
 
-```
-Code Push
-    │
-    ▼
-Pre-commit Hooks
-├── git-secrets (no credentials)
-├── gitleaks (secret scanning)
-└── semgrep --pre-commit
-
-PR Created
-    │
-    ▼
-CI Security Checks
-├── SAST: Semgrep, CodeQL, Bandit
-├── SCA: Snyk, OSV Scanner, npm audit
-├── Secret scan: Gitleaks, TruffleHog
-└── IaC scan: Checkov, tfsec
-
-Image Build
-    │
-    ▼
-Container Security
-├── Dockerfile lint: Hadolint
-├── Image scan: Trivy, Grype, Snyk
-├── SBOM generation: Syft
-└── Image signing: Cosign (Sigstore)
-
-Deploy to K8s
-    │
-    ▼
-Runtime Security
-├── Policy: OPA/Gatekeeper, Kyverno
-├── Runtime: Falco
-├── Network: Cilium Network Policies
-└── Secrets: External Secrets Operator
-
-Production
-    │
-    ▼
-Continuous Monitoring
-├── DAST: OWASP ZAP, Nuclei
-├── Dependency updates: Renovate
-└── Compliance: OpenSCAP, Cloud Security Posture
+```mermaid
+flowchart LR
+    Push[Code change] --> Precommit[Local checks: secrets · lint]
+    Precommit --> CI[CI: SAST · dependencies · IaC]
+    CI --> Build[Build artifact + SBOM]
+    Build --> Image[Container scan + signing]
+    Image --> Policy[Deployment policy + least privilege]
+    Policy --> Runtime[Runtime monitoring + patching]
+    Runtime --> Feedback[Findings triage and remediation]
+    Feedback --> Push
 ```
 
 ## Supply Chain Security (SLSA)

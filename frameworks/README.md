@@ -1,172 +1,80 @@
-# Frameworks Central Index
+# Frameworks and Stack Selection
 
-A comprehensive reference for the most widely-used and emerging frameworks across frontend, backend, mobile, AI/ML, and full-stack development.
-Updated: April 2026.
+Curated setup guides for common application stacks. Framework names are intentionally version-neutral: check each project's release and support docs before starting or upgrading a project.
 
----
+**Reviewed:** November 2026
 
-## Directory Structure
+## Choose by problem
 
+| Category | Start with | Compare / consider |
+|---|---|---|
+| [Frontend](frontend/README.md) | React + TypeScript, Vue, Svelte | Angular for an opinionated enterprise platform; Astro for content sites |
+| [Backend](backend/README.md) | FastAPI, Django, NestJS | Hono for small edge APIs; Go or Rust when operational/performance constraints justify them |
+| [Mobile](mobile/README.md) | React Native + Expo or Flutter | Native SwiftUI / Jetpack Compose when platform-specific UX is central |
+| [Full-stack](fullstack/README.md) | Next.js, SvelteKit, Nuxt | Keep a separate API when independent clients or team boundaries need it |
+| [AI/ML](ai-ml/README.md) | Python + PyTorch / Hugging Face | Choose an agent or retrieval framework only after defining the workflow |
+| [CSS/UI](css-ui/README.md) | CSS variables + Tailwind or a component system | Prefer accessible primitives and a maintained design system |
+| [Testing](testing/README.md) | Unit + integration + browser tests | Playwright for browser journeys; pytest for Python |
+| [Databases](databases/README.md) | PostgreSQL, SQLite for embedded use | Add a vector store or cache only for a defined workload |
+
+## Newer tools worth evaluating
+
+These are options to investigate, not automatic replacements for established stacks:
+
+| Tool / approach | Where it fits | Maturity check |
+|---|---|---|
+| Bun and Deno | JavaScript/TypeScript runtime plus integrated developer tooling | Validate Node compatibility and hosting support |
+| Hono | Small HTTP services across Node, edge, and alternative runtimes | Check adapters and platform constraints |
+| TanStack Start | Full-stack React apps with TanStack Router | Review current release status and ecosystem before production use |
+| React Router framework mode | Full-stack React routing and server rendering | Use the current starter docs rather than legacy Remix setup commands |
+| Polars and DuckDB | Local/data engineering and analytical workloads | Benchmark with representative data |
+| MCP | Standardized connections between AI applications and tools | Apply least privilege and trust boundaries to every server |
+
+## Stack selection at a glance
+
+```mermaid
+flowchart LR
+    Need{What are you building?}
+    Need -->|Content-first website| Astro[Astro]
+    Need -->|Interactive web app| UI[React · Vue · Svelte · Angular]
+    Need -->|Full-stack web app| Full[Next.js · SvelteKit · Nuxt]
+    Need -->|Mobile app| Mobile[React Native + Expo · Flutter · Native]
+    Need -->|API or service| API[FastAPI · Django · NestJS · Go]
+    Need -->|AI / data product| AI[Python + model / data tools]
+    UI --> Type[TypeScript where it fits]
+    Full --> Type
+    Mobile --> Type
+    API --> Test[Unit + integration + contract tests]
+    Type --> Test
+    AI --> Test
+    Test --> Ship[Build · observe · secure · deploy]
 ```
-frameworks/
-├── frontend/           # React, Next.js, Vue, Nuxt, Svelte, Angular, Astro
-├── backend/            # FastAPI, Django, Express, NestJS, Spring Boot, Rails, Go
-├── mobile/             # React Native, Flutter, Expo
-├── ai-ml/              # LangChain, LlamaIndex, Hugging Face, PyTorch
-├── css-ui/             # Tailwind, shadcn/ui, Radix, Bootstrap, Chakra
-├── fullstack/          # T3 Stack, Remix, SvelteKit, Nuxt, RedwoodJS
-├── testing/            # Vitest, Playwright, Cypress, pytest, Jest
-└── databases/          # Prisma, Drizzle, SQLAlchemy, Mongoose
-```
 
----
+## Practical guidance
 
-## Quick Navigation
+- Choose the smallest stack that meets product and team needs.
+- Prefer TypeScript for JavaScript projects with multiple contributors or substantial code; JavaScript remains a good fit for small scripts and simple projects.
+- Prefer Python for AI, data, and automation ecosystems. `uv` is a modern option for Python environments and dependency management.
+- Consider Go or Rust for systems, infrastructure, and performance-sensitive services; account for their distinct learning and build costs.
+- Use a framework's supported defaults and official scaffolder instead of assembling plugins from old snippets.
+- Treat AI-generated code as untrusted until reviewed, tested, and checked for security and licensing requirements.
 
-| Category | Top Picks |
-|---|---|
-| [Frontend](#frontend) | Next.js 15, React 19, Vue 3.5, Svelte 5, Astro 5 |
-| [Backend](#backend) | FastAPI, NestJS, Hono, Django, Go Fiber |
-| [Mobile](#mobile) | React Native 0.77, Flutter 3.29, Expo SDK 52 |
-| [AI/ML](#aiml) | LangChain, LlamaIndex, PyTorch 2.6, Hugging Face |
-| [CSS/UI](#cssui) | Tailwind CSS 4, shadcn/ui, Radix UI, DaisyUI |
-| [Full-Stack](#fullstack) | T3 Stack, Remix, SvelteKit, RedwoodJS |
-| [Testing](#testing) | Vitest, Playwright, Cypress, pytest |
-| [Databases/ORM](#databasesorm) | Prisma, Drizzle ORM, SQLAlchemy |
+## Existing guides
 
----
+- [Frontend](frontend/README.md)
+- [Backend](backend/README.md)
+- [Mobile](mobile/README.md)
+- [AI/ML](ai-ml/README.md)
+- [CSS/UI](css-ui/README.md)
+- [Full-stack](fullstack/README.md)
+- [Testing](testing/README.md)
+- [Databases and ORMs](databases/README.md)
 
-## Frontend
+## Research notes
 
-See [`frontend/README.md`](frontend/README.md) for full details.
+The GitHub Octoverse 2025 reported TypeScript as the most-used language on GitHub in August 2025. The Stack Overflow 2025 survey reported increased Python adoption and strong developer interest in `uv`. These datasets reflect their respective populations and methods; use them as signals, not universal rankings.
 
-| Framework | Version | Language | Best For |
-|---|---|---|---|
-| Next.js | 15.x | TypeScript | Full-stack React, SSR, App Router |
-| React | 19.x | TypeScript | Component UIs, SPAs |
-| Vue | 3.5 | TypeScript | Progressive framework, Composition API |
-| Nuxt | 3.x | TypeScript | Vue full-stack, SSR |
-| Svelte / SvelteKit | 5.x | TypeScript | Minimal JS, performance |
-| Astro | 5.x | TypeScript | Content sites, islands architecture |
-| Angular | 19 | TypeScript | Enterprise SPAs |
-| Solid.js | 1.9 | TypeScript | Fine-grained reactivity |
-| Qwik | 2.x | TypeScript | Resumability, instant load |
-
----
-
-## Backend
-
-See [`backend/README.md`](backend/README.md) for full details.
-
-| Framework | Language | Best For |
-|---|---|---|
-| FastAPI | Python | APIs, ML services, async |
-| Django / DRF | Python | Full-featured web apps |
-| Flask | Python | Lightweight APIs |
-| Express.js | Node.js | Flexible REST APIs |
-| NestJS | TypeScript | Enterprise Node.js, decorators |
-| Hono | TypeScript | Ultra-fast edge APIs |
-| Fastify | TypeScript | High-perf Node.js APIs |
-| Go Fiber | Go | High-performance APIs |
-| Gin | Go | Go REST APIs |
-| Spring Boot | Java/Kotlin | Enterprise Java |
-| Ruby on Rails | Ruby | Full-stack rapid development |
-| Phoenix | Elixir | Real-time, high concurrency |
-| Axum | Rust | High-performance, memory-safe |
-
----
-
-## Mobile
-
-See [`mobile/README.md`](mobile/README.md) for full details.
-
-| Framework | Language | Best For |
-|---|---|---|
-| React Native 0.77 | TypeScript | Cross-platform, JS ecosystem |
-| Expo SDK 52 | TypeScript | Managed RN, rapid prototyping |
-| Flutter 3.29 | Dart | Beautiful cross-platform UIs |
-| Swift / SwiftUI | Swift | Native iOS |
-| Jetpack Compose | Kotlin | Native Android |
-| Capacitor | TypeScript | Web-to-native wrapper |
-
----
-
-## AI/ML
-
-See [`ai-ml/README.md`](ai-ml/README.md) for full details.
-
-| Framework | Language | Best For |
-|---|---|---|
-| LangChain | Python/TS | LLM chains, agents, RAG |
-| LangGraph | Python/TS | Stateful agent graphs |
-| LlamaIndex | Python | Document RAG pipelines |
-| Hugging Face Transformers | Python | Model training, fine-tuning |
-| PyTorch 2.6 | Python | Deep learning research |
-| TensorFlow 2.x | Python | Production ML |
-| scikit-learn | Python | Traditional ML |
-| CrewAI | Python | Multi-agent systems |
-| Pydantic AI | Python | Type-safe AI agents |
-| DSPy | Python | Prompt optimization |
-
----
-
-## CSS/UI
-
-See [`css-ui/README.md`](css-ui/README.md) for full details.
-
-| Framework | Best For |
-|---|---|
-| Tailwind CSS 4 | Utility-first, fastest CSS workflow |
-| shadcn/ui | Copy-paste React components |
-| Radix UI | Accessible headless components |
-| Framer Motion | Animations in React |
-| DaisyUI | Tailwind component library |
-| Chakra UI v3 | Accessible React component system |
-| Mantine | Full-featured React UI library |
-| Ant Design | Enterprise React UI |
-| Material UI (MUI) | Google Material Design in React |
-
----
-
-## Full-Stack
-
-See [`fullstack/README.md`](fullstack/README.md) for full details.
-
-| Stack | Best For |
-|---|---|
-| T3 Stack | Next.js + tRPC + Prisma + Tailwind |
-| Remix | Full-stack React, web standards |
-| SvelteKit | Svelte full-stack |
-| RedwoodJS | React + GraphQL + Prisma |
-| Nuxt | Vue full-stack |
-| Analog | Angular full-stack |
-
----
-
-## Testing
-
-See [`testing/README.md`](testing/README.md) for full details.
-
-| Tool | Language | Best For |
-|---|---|---|
-| Vitest | TypeScript | Vite-native unit testing |
-| Jest | TypeScript | React unit testing |
-| Playwright | TypeScript | E2E browser testing |
-| Cypress | TypeScript | E2E, component testing |
-| Testing Library | TypeScript | Component testing |
-| pytest | Python | Python unit/integration |
-| httpx | Python | FastAPI integration tests |
-
----
-
-## Databases/ORM
-
-See [`databases/README.md`](databases/README.md) for full details.
-
-| Tool | Language | Best For |
-|---|---|---|
-| Prisma | TypeScript | Type-safe ORM, Next.js |
-| Drizzle ORM | TypeScript | Lightweight, SQL-like API |
-| SQLAlchemy | Python | Python ORM |
-| Mongoose | TypeScript | MongoDB schema/models |
-| TypeORM | TypeScript | Active record pattern |
+- [GitHub Octoverse 2025](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology/)
+- [Official TypeScript docs](https://www.typescriptlang.org/docs/)
+- [Python releases](https://www.python.org/downloads/)

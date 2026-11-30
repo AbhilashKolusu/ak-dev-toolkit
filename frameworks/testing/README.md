@@ -1,6 +1,15 @@
 # Testing Frameworks — Setup & Reference
 
-Updated: April 2026
+Updated: November 2026
+
+Use the test runner recommended by the framework and keep tests close to observable behavior. Add fast unit tests, targeted integration tests for boundaries, and a small set of high-value browser journeys.
+
+| Area | Official guide |
+|---|---|
+| Vitest | [Vitest docs](https://vitest.dev/guide/) |
+| Playwright | [Playwright docs](https://playwright.dev/docs/intro) |
+| pytest | [pytest docs](https://docs.pytest.org/) |
+| Testing Library | [Testing Library docs](https://testing-library.com/docs/) |
 
 ---
 
@@ -240,14 +249,13 @@ pytest --cov --cov-report=html   # with HTML coverage
 ## Testing Best Practices
 
 ### Test pyramid
-```
-         /\
-        /E2E\         — Few, slow, full-system (Playwright)
-       /------\
-      /Integr. \      — Some, DB/API integration (pytest-asyncio)
-     /----------\
-    /   Unit     \    — Many, fast, isolated (Vitest/pytest)
-   /──────────────\
+
+```mermaid
+flowchart BT
+    Unit[Many fast unit tests]
+    Integration[Some integration and contract tests]
+    E2E[Few high-value end-to-end tests]
+    Unit --> Integration --> E2E
 ```
 
 ### Testing checklist

@@ -1,10 +1,19 @@
 # Mobile Frameworks — Setup & Reference
 
-Updated: April 2026
+Updated: November 2026
+
+> **Version note:** The version numbers and package APIs in the examples below can age quickly. Use the current framework installer, its compatibility matrix, and official upgrade guides when starting or updating an app.
+
+| Approach | Current guide |
+|---|---|
+| React Native / Expo | [React Native](https://reactnative.dev/docs/getting-started) · [Expo](https://docs.expo.dev/) |
+| Flutter | [Flutter documentation](https://docs.flutter.dev/) |
+| iOS native | [SwiftUI](https://developer.apple.com/xcode/swiftui/) |
+| Android native | [Jetpack Compose](https://developer.android.com/compose) |
 
 ---
 
-## React Native 0.77 + Expo SDK 52
+## React Native with Expo
 
 **Best for**: Cross-platform iOS & Android with JavaScript/TypeScript.
 
@@ -149,7 +158,7 @@ npx react-native run-android
 
 ---
 
-## Flutter 3.29
+## Flutter
 
 **Best for**: Beautiful cross-platform UIs, native performance, single codebase.
 

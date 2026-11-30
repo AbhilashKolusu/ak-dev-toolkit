@@ -1,32 +1,32 @@
 # Developer Tools Central Index
 
-This folder collects essential developer tools, setup instructions, and workflow recommendations.
+Editor, source control, and daily workflow references.
 
 ## Directory overview
-- `git/` - Version control and branch strategies.
-- `vscode/` - VS Code extensions and environment setup.
-- `../setup/linux/` - Terminal, process management, and system utilities (moved to setup/).
 
-## 2026 additions
-- Add tooling for remote containers, Codespaces, and Dev Containers.
-- Add GitHub CLI workflow patterns and PR automation.
-- Add guidance for code quality tools: `pre-commit`, `lint-staged`, `SonarCloud`.
+- [Git](git/README.md) - Version control and collaboration.
+- [VS Code](vscode/README.md) - Editor setup and extensions.
+- [Shell setup](../../setup/shell/README.md) - Terminal and command-line environment.
+- [Developer tools index](../README.md) - CI/CD, AI, platform engineering, and observability.
 
-## Getting started
-1. Start with `git/README.md` to configure identity and branching.
-2. Configure shell and environment using `../setup/linux/README.md`.
-3. Set up IDE with `vscode/README.md`.
-4. Integrate with CI/CD in `../devops/`.
+## A repeatable daily workflow
 
-## Fast commands
-```bash
-# sample toolchain install
-brew install git gh tmux eksctl kubectl helm k9s
-# optional: developer productivity
-brew install ripgrep fd starship fzf
+```mermaid
+flowchart LR
+    Setup[Project setup + editor] --> Branch[Focused Git branch]
+    Branch --> Code[Implement small change]
+    Code --> Check[Format · lint · test]
+    Check --> Review[Review diff and security]
+    Review --> PR[Pull request]
+    PR --> CI[Automated checks]
+    CI --> Merge[Merge and document]
 ```
 
-## Future enhancements
-- Add `github-actions/` and `pre-commit/` folder with step-by-step config.
-- Add `testing/` folder for unit, integration, and contract test toolchains.
-- Add `observability/` folder for local execution monitoring and profiling.
+## Getting started
+
+1. Configure your identity and branching conventions using the [Git guide](git/README.md).
+2. Set up the shell and runtime from [`setup/`](../../setup/README.md).
+3. Configure the editor using the [VS Code guide](vscode/README.md).
+4. Prefer repository-local tools and scripts so the team can reproduce the workflow.
+
+For macOS, examples include `brew install git gh ripgrep fd fzf`; install only the tools needed for your project and review Homebrew's current package metadata.
