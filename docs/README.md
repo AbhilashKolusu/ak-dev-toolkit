@@ -81,4 +81,6 @@ flowchart LR
 
 ## Editing convention
 
-Keep diagrams next to the guide they explain. Use Mermaid for relationships and process; add a short sentence above each diagram to explain its scope. Do not duplicate generated images when a text-based diagram is clearer and easier to maintain.
+Keep a concise, topic-specific Mermaid architecture, relationship, or workflow diagram in every Markdown guide, after the introductory overview when practical or in a clearly labeled architecture section. Add a short sentence to explain its scope; mark conceptual flows as non-deployment blueprints. Do not reuse one generic diagram across unrelated guides when the relationships differ.
+
+Run `python3 tools/developer/validate_docs.py` from the repository root to check diagram coverage, local links, and fenced code blocks.

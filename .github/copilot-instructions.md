@@ -33,7 +33,9 @@ When working with DevOps and developer tool documentation in this repository:
 - **Code examples** - include safe, scoped snippets and commands; label version-sensitive examples
 - **Troubleshooting** - anticipate common issues and solutions
 - **Links & references** - provide official docs and additional resources; keep local links valid
-- Use Mermaid diagrams when they clarify architecture, data flow, or setup order.
+- Every Markdown guide must include at least one Mermaid architecture, relationship, or workflow diagram. Make it specific to the page; for reference topics without an application architecture, show how the language, tool, or process fits into a typical workflow.
+- Put the diagram after the introductory overview when practical, or in a clearly labeled architecture section. Keep labels concise and describe when it is conceptual rather than a deployment blueprint.
+- Run `python3 tools/developer/validate_docs.py` to check diagram coverage, local Markdown links, and fenced code blocks.
 - Keep secrets, live credentials, and sensitive customer data out of examples.
 - Do not describe a script, configuration, or runnable demo as present unless it exists in the repository.
 

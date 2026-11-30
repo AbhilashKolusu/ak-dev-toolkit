@@ -9,6 +9,16 @@ Editor, source control, and daily workflow references.
 - [Shell setup](../../setup/shell/README.md) - Terminal and command-line environment.
 - [Developer tools index](../README.md) - CI/CD, AI, platform engineering, and observability.
 
+## Documentation checks
+
+Run the repository's dependency-free Markdown checks from the repository root:
+
+```bash
+python3 tools/developer/validate_docs.py
+```
+
+The checker verifies that every Markdown file has a Mermaid diagram, local inline links resolve, and fenced code blocks are balanced.
+
 ## A repeatable daily workflow
 
 ```mermaid
