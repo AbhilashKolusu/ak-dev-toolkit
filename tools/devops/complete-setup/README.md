@@ -34,7 +34,7 @@ This module is the enhanced setup collection for DevOps engineers. It consolidat
 
 ## Getting started checklist
 - [ ] Validate each tool README exist and has install steps.
-- [ ] Run `./scripts/check-env.sh` evaluating local dependencies (bash script optional).
+- [ ] Run `./languages/scripts/check-env.sh` to evaluate local dependencies (optional).
 - [ ] Add `setup-guides/` for cloud-specific quickstarts (GCP/AWS/Azure).  
 
 ## Cross-tool best practices

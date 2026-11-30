@@ -9,7 +9,7 @@ A practical, curated reference for setting up development environments and choos
 
 | I want to… | Go to |
 |---|---|
-| Choose a programming language | [Languages](languages/README.md) |
+| Choose a programming or scripting language | [Languages + scripting](languages/README.md) |
 | Choose a framework or stack | [Frameworks](frameworks/README.md) |
 | Set up a new machine | [Setup guides](setup/README.md) |
 | Find a development or operations tool | [Tools](tools/README.md) |
@@ -21,7 +21,7 @@ A practical, curated reference for setting up development environments and choos
 ```mermaid
 flowchart TD
     A[AK Developer Toolkit]
-    A --> L[Languages]
+    A --> L[Languages + scripting]
     A --> F[Frameworks]
     A --> S[Setup]
     A --> T[Tools]
@@ -63,7 +63,7 @@ See [Languages](languages/README.md) for what is established versus emerging, an
 
 | Directory | Purpose |
 |---|---|
-| [`languages/`](languages/README.md) | Language roles, maturity, and learning priorities |
+| [`languages/`](languages/README.md) | Per-language guides, macOS setup, and scripting utilities |
 | [`frameworks/`](frameworks/README.md) | Frontend, backend, mobile, AI/ML, data, UI, and testing references |
 | [`setup/`](setup/README.md) | OS, shell, language runtime, Docker, and cloud CLI setup |
 | [`tools/`](tools/README.md) | Developer tools, DevOps, AI, platform engineering, and observability |

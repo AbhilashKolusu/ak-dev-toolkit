@@ -31,6 +31,91 @@ These are community and platform signals, not a universal ranking or a reason to
 | Mojo | Early-stage / evolving | Python-adjacent systems and AI compute experiments | Confirm production readiness, target hardware, and toolchain maturity first |
 | Julia | Established scientific niche | Numerical computing and scientific research | General web ecosystem is smaller than Python/TypeScript |
 
+## Individual language guides
+
+These are curated guides for widely used, important specialist, and emerging languages—not a literal list of every language ever created. Each guide includes macOS setup notes, a verification command, a minimal first program, and official documentation.
+
+### General-purpose and application development
+
+| Language | Guide |
+|---|---|
+| C | [c.md](c.md) |
+| C++ | [cpp.md](cpp.md) |
+| C# | [csharp.md](csharp.md) |
+| F# | [fsharp.md](fsharp.md) |
+| Visual Basic .NET | [visual-basic-dotnet.md](visual-basic-dotnet.md) |
+| Go | [go.md](go.md) |
+| Java | [java.md](java.md) |
+| JavaScript | [javascript.md](javascript.md) |
+| TypeScript | [typescript.md](typescript.md) |
+| Python | [python.md](python.md) |
+| Ruby | [ruby.md](ruby.md) |
+| PHP | [php.md](php.md) |
+| Rust | [rust.md](rust.md) |
+| Scala | [scala.md](scala.md) |
+| Groovy | [groovy.md](groovy.md) |
+
+### Mobile and Apple development
+
+| Language | Guide |
+|---|---|
+| Swift | [swift.md](swift.md) |
+| Objective-C | [objective-c.md](objective-c.md) |
+| Kotlin | [kotlin.md](kotlin.md) |
+| Dart | [dart.md](dart.md) |
+
+### Shell and scripting
+
+| Language | Guide |
+|---|---|
+| Shell scripting | [shell-script.md](shell-script.md) |
+| Bash | [bash-script.md](bash-script.md) |
+| Zsh | [zsh-script.md](zsh-script.md) |
+| PowerShell | [powershell.md](powershell.md) |
+| Perl | [perl.md](perl.md) |
+| Lua | [lua.md](lua.md) |
+
+### Data, scientific, and query languages
+
+| Language | Guide |
+|---|---|
+| SQL | [sql.md](sql.md) |
+| R | [r.md](r.md) |
+| Julia | [julia.md](julia.md) |
+
+### Functional and virtual-machine languages
+
+| Language | Guide |
+|---|---|
+| Clojure | [clojure.md](clojure.md) |
+| Elixir | [elixir.md](elixir.md) |
+| Erlang | [erlang.md](erlang.md) |
+| Haskell | [haskell.md](haskell.md) |
+| OCaml | [ocaml.md](ocaml.md) |
+| Gleam | [gleam.md](gleam.md) |
+
+### Systems, domain-specific, and emerging
+
+| Language or technology | Guide |
+|---|---|
+| Zig | [zig.md](zig.md) |
+| Mojo | [mojo.md](mojo.md) |
+| Fortran | [fortran.md](fortran.md) |
+| COBOL | [cobol.md](cobol.md) |
+| Solidity | [solidity.md](solidity.md) |
+| Assembly | [assembly.md](assembly.md) |
+| WebAssembly | [webassembly.md](webassembly.md) |
+| HTML and CSS (web standards, not programming languages) | [html-css.md](html-css.md) |
+
+## macOS setup workflow
+
+1. Install Apple's command-line developer tools when required: `xcode-select --install`.
+2. Install [Homebrew](https://brew.sh/) for packages that provide a macOS formula or cask.
+3. Open the language guide and use its current macOS setup instructions; prefer a version manager when you need multiple runtimes.
+4. Verify the installed compiler/runtime, then pin the version in the project and use its lockfile or dependency manifest.
+
+Do not install every language globally. Add only the toolchains needed for a project. The shared [language scripting utilities](scripts/README.md) live beside this catalog; `scripts/check-env.sh` remains as a compatibility wrapper.
+
 ## Choose by goal
 
 ```mermaid

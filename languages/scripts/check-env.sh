@@ -2,7 +2,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # ak-dev-toolkit — Environment Validator
 # Checks all major developer tools for installation.
-# Usage: bash scripts/check-env.sh
+# Usage: bash languages/scripts/check-env.sh
 # ─────────────────────────────────────────────────────────────────────────────
 set -euo pipefail
 

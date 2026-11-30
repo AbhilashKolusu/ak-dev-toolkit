@@ -3,7 +3,7 @@
 Environment setup for all platforms and toolchains.
 Updated: November 2026.
 
-Start with the [language guide](../languages/README.md) to choose a runtime, then use the corresponding setup page. Version numbers move quickly; use a version manager and follow each runtime's official support schedule instead of copying a fixed version from an old snippet.
+Start with the [language catalog](../languages/README.md) for per-language macOS setup and runtime choices, then use the corresponding setup page. Shared language utilities are indexed in [languages/scripts](../languages/scripts/README.md). Version numbers move quickly; use a version manager and follow each runtime's official support schedule instead of copying a fixed version from an old snippet.
 
 ---
 
