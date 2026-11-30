@@ -12,10 +12,17 @@ Curated setup guides for common application stacks. Framework names are intentio
 | [Backend](backend/README.md) | FastAPI, Django, NestJS | Hono for small edge APIs; Go or Rust when operational/performance constraints justify them |
 | [Mobile](mobile/README.md) | React Native + Expo or Flutter | Native SwiftUI / Jetpack Compose when platform-specific UX is central |
 | [Full-stack](fullstack/README.md) | Next.js, SvelteKit, Nuxt | Keep a separate API when independent clients or team boundaries need it |
-| [AI/ML](ai-ml/README.md) | Python + PyTorch / Hugging Face | Choose an agent or retrieval framework only after defining the workflow |
+| [AI/ML](ai-ml/README.md) | Python + PyTorch / Hugging Face | See the [individual agent framework guides](ai-ml/agent-frameworks/README.md) |
 | [CSS/UI](css-ui/README.md) | CSS variables + Tailwind or a component system | Prefer accessible primitives and a maintained design system |
 | [Testing](testing/README.md) | Unit + integration + browser tests | Playwright for browser journeys; pytest for Python |
 | [Databases](databases/README.md) | PostgreSQL, SQLite for embedded use | Add a vector store or cache only for a defined workload |
+| [Desktop apps](desktop/README.md) | Tauri or Electron | Compare web-runtime footprint, native integration, and update model |
+| [Data engineering](data-engineering/README.md) | dbt, Dagster, Prefect | Separate transformations from orchestration where useful |
+| [Workflow orchestration](workflow-orchestration/README.md) | Temporal | Use durable workflows for long-running, retryable business processes |
+| [Identity and authentication](identity/README.md) | Auth.js, Better Auth, Keycloak | Choose based on application model, identity provider, and compliance needs |
+| [Event streaming](event-streaming/README.md) | Kafka or NATS | Match delivery guarantees and operating complexity to the workload |
+| [Game development](game-development/README.md) | Godot, Unity, Unreal Engine | Choose by target platform, team skills, and licensing constraints |
+| [Vector search](databases/README.md) | pgvector, Qdrant, Weaviate | Select by data ownership, scale, filtering, and operational needs |
 
 ## Newer tools worth evaluating
 
