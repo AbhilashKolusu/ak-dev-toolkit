@@ -3,7 +3,7 @@
 Environment setup for all platforms and toolchains.
 Updated: November 2026.
 
-Start with the [language catalog](../languages/README.md) for per-language macOS setup and runtime choices, then use the corresponding setup page. Shared language utilities are indexed in [languages/scripts](../languages/scripts/README.md). Version numbers move quickly; use a version manager and follow each runtime's official support schedule instead of copying a fixed version from an old snippet.
+Start with the [language catalog](../languages/README.md) for per-language macOS setup and runtime choices, then use the corresponding setup page. For lightweight environment-checking guidance, see [languages/environment](../languages/environment/README.md). Version numbers move quickly; use a version manager and follow each runtime's official support schedule instead of copying a fixed version from an old snippet.
 
 For the difference between host packages, runtime managers, project dependencies, and container images, see [Package Management and Toolchains](../docs/package-management-and-toolchains.md). Compare host and target environments in [Development Platforms and Workflows](../docs/platforms-and-workflows.md).
 
@@ -36,29 +36,16 @@ Consider a project-aware manager such as [mise](https://mise.jdx.dev/) for coord
 
 ---
 
-## Quick One-Line Installs
+## Official installation instructions
 
-```bash
-# macOS — Homebrew
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+Installers and package commands change over time. Use the vendor's current instructions, review what an installer changes before running it, and prefer your OS package manager or a project-local version manager when supported.
 
-# Node.js — use the current Active or Maintenance LTS release
-# Install instructions: https://nodejs.org/en/download
-
-# Python (uv — Python package and project manager)
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# Rust
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
-# Go
-brew install go        # macOS
-sudo apt install golang-go   # Ubuntu
-
-# Claude Code (AI coding agent)
-npm install -g @anthropic-ai/claude-code
-
-# Ollama (local LLMs)
-brew install ollama    # macOS
-curl -fsSL https://ollama.com/install.sh | sh   # Linux
-```
+| Product | Official installation guide |
+|---|---|
+| Homebrew | [brew.sh](https://brew.sh/) |
+| Node.js | [Node.js downloads](https://nodejs.org/en/download) |
+| Python and uv | [Python setup](python/README.md) · [uv documentation](https://docs.astral.sh/uv/) |
+| Rust | [Rust installation](https://www.rust-lang.org/tools/install) |
+| Go | [Go downloads](https://go.dev/dl/) |
+| Claude Code | [Claude Code setup](https://docs.anthropic.com/en/docs/claude-code/setup) |
+| Ollama | [Ollama download](https://ollama.com/download) |

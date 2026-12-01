@@ -216,15 +216,9 @@ aws ce create-anomaly-subscription \
   }'
 ```
 
-## Scripts
+## Repository examples
 
-| Script | Purpose |
-|--------|---------|
-| `scripts/aws_cost_report.py` | Weekly cost breakdown by team/service |
-| `scripts/k8s_resource_optimizer.py` | K8s right-sizing recommendations |
-| `scripts/cloud_waste_finder.sh` | Find idle/unused cloud resources |
-| `scripts/cost_anomaly_alert.py` | Alert on unexpected spend increases |
-| `scripts/auto_stop_dev.sh` | Stop development environments off-hours |
+This directory is a documentation reference; it does not include the cost-reporting, resource-optimizer, anomaly-alert, or environment-scheduler scripts described in some older versions of this page. Use provider-native billing tools and review all proposed infrastructure changes before applying them.
 
 ## FinOps Tools
 

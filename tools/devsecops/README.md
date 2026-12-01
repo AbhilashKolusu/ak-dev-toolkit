@@ -18,7 +18,8 @@
 | [Secret Scanning](secret-scanning.md) | Detect exposed credentials and follow a safe rotation/response process. |
 | [Kubernetes Security](kubernetes-security.md) | Apply identity, workload, network, and configuration controls to clusters. |
 | [IaC Security](iac-security.md) | Review infrastructure definitions before they create cloud resources. |
-| [Scripts](scripts.md) | Defensive pipeline helpers; review permissions and scope before running. |
+| [Automation references](automation.md) | Accurate inventory of documented workflows and assets; documentation is not executable automation. |
+| [Security pipeline reference](security-pipeline.md) | Design considerations for defensive CI security checks. |
 
 Install scanners as CI tools or project development dependencies according to their official instructions. Keep findings actionable, assign ownership, and avoid treating a scanner's output as a complete security assessment.
 

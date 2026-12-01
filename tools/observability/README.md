@@ -30,6 +30,6 @@ Instrument with stable semantic conventions where possible, then choose a backen
 | [Structured Logging](structured-logging.md) | Make application logs queryable and consistent across services. |
 | [Distributed Tracing with Jaeger](distributed-tracing-with-jaeger.md) | Follow requests across service boundaries to investigate latency and errors. |
 | [SLO/SLA Management](slo-sla-management.md) | Define reliability targets and use error budgets to guide operations. |
-| [Scripts](scripts.md) | Helper scripts for the observability workflows documented in this category. |
+| [Automation references](automation.md) | Accurate inventory of repository automation and related product guides. |
 
 Use instrumentation standards and project-local SDK dependencies first; add hosted or self-managed backends according to retention, access, and operating-cost needs.

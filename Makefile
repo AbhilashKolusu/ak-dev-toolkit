@@ -11,9 +11,8 @@ setup: ## Install local development hooks
 lint: ## Run linting against all files
 	pre-commit run --all-files
 
-lint-docs: ## Specifically lint markdown files and check links
-	# Assumes markdownlint-cli is installed via brew/npm
-	markdownlint "**/*.md" --ignore node_modules
+lint-docs: ## Check Markdown diagrams, local links, and fenced code blocks
+	python3 tools/developer/validate_docs.py
 
 clean: ## Clean up temporary files
 	find . -type f -name "*.log" -delete

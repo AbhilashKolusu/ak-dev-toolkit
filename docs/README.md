@@ -6,6 +6,8 @@ This page uses Mermaid, which GitHub renders directly in Markdown. The diagrams 
 
 | Guide | What it explains |
 |---|---|
+| [Guide Authoring and Repository Organization](guide-authoring.md) | How product guides describe fit, compatibility, setup, verification, and lifecycle. |
+| [Software Guide Template](software-guide-template.md) | Reusable structure for a product or technology page. |
 | [Development Platforms and Workflows](platforms-and-workflows.md) | How host OS, target platform, runtimes, containers, and cloud services fit together. |
 | [Package Management and Toolchains](package-management-and-toolchains.md) | OS package managers, runtime managers, language package ecosystems, manifests, and lockfiles. |
 | [Technology Trends and How to Read Them](technology-trends-2026.md) | Dated adoption signals with caveats and primary sources. |

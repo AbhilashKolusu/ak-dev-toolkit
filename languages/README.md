@@ -114,7 +114,7 @@ These are curated guides for widely used, important specialist, and emerging lan
 3. Open the language guide and use its current macOS setup instructions; prefer a version manager when you need multiple runtimes.
 4. Verify the installed compiler/runtime, then pin the version in the project and use its lockfile or dependency manifest.
 
-Do not install every language globally. Add only the toolchains needed for a project. Shared language-oriented utilities live in [languages/scripts](scripts/README.md). For how operating-system packages, runtime managers, and per-project package managers fit together, see [Package Management and Toolchains](../docs/package-management-and-toolchains.md).
+Do not install every language globally. Add only the toolchains needed for a project. For lightweight environment-checking guidance, see [Environment Checks](environment/README.md). For how operating-system packages, runtime managers, and per-project package managers fit together, see [Package Management and Toolchains](../docs/package-management-and-toolchains.md).
 
 ## Choose by goal
 

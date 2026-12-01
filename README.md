@@ -1,9 +1,15 @@
 # AK Developer Toolkit
 
-A practical, curated reference for setting up development environments and choosing languages, frameworks, and tools. The repository is organized by the job you want to do, with deeper guides linked from each index.
+A curated, Markdown-first reference for choosing software and setting up development environments. Guides are organized by the job you want to do, with deeper product and technology pages linked from each index.
 
 **Index and selection guide refreshed:** November 2026
 **Version policy:** Prefer current stable releases; check the linked official release pages before installing. Examples are not a promise that a particular version is still current.
+
+## What this repository is
+
+This is a documentation and learning toolkit, not a single deployable software product or an installer bundle. It helps readers compare technologies, understand trade-offs, and follow setup and verification steps. Individual guides may include code or utilities, but do not assume every example has been tested on every operating system or is suitable for production unchanged.
+
+For each software product guide, look for its purpose, use cases, compatibility notes, setup, verification, limitations, and official sources. Compatibility must distinguish vendor-supported platforms from configurations actually tested by a guide author; a date marked “Reviewed” is not a guarantee of current support.
 
 ## Start here
 
@@ -14,6 +20,7 @@ A practical, curated reference for setting up development environments and choos
 | Set up a new machine | [Setup guides](setup/README.md) |
 | Find a development or operations tool | [Tools](tools/README.md) |
 | Understand the repository and workflows visually | [Diagrams and architecture](docs/README.md) |
+| Learn how to read or contribute product guides | [Guide authoring and organization](docs/guide-authoring.md) |
 | Understand platforms, packages, and current signals | [Platform workflows](docs/platforms-and-workflows.md) · [Package management](docs/package-management-and-toolchains.md) · [2026 trends](docs/technology-trends-2026.md) |
 | Review security and networking references | [Security](security/README.md) · [Networking](networking/README.md) · [Cybersecurity](cybersecurity/README.md) |
 
@@ -56,10 +63,20 @@ For current evidence and caveats, see [Technology Trends and How to Read Them](d
 ## How to use this toolkit
 
 1. Start with the category index, then open its focused guide.
-2. Select a supported stable runtime and pin it for the project.
-3. Use official release notes and support schedules before choosing a version.
-4. Prefer boring, maintained dependencies; adopt newer tools in a small prototype first.
-5. Add a diagram when it clarifies boundaries, data flow, or setup order.
+2. Check the guide's compatibility notes and official support links for your host OS, runtime, and target.
+3. Use official release notes and support schedules before choosing a version; pin versions in the project itself.
+4. Review commands before running them, especially commands that install software, change system state, or send data to a service.
+5. Prefer maintained dependencies; evaluate emerging tools in a small, isolated prototype first.
+
+## Validate documentation changes
+
+From the repository root, run the dependency-free local checks:
+
+```sh
+make lint-docs
+```
+
+This checks local Markdown links, fenced code blocks, and the repository's diagram requirement. See [Guide authoring and organization](docs/guide-authoring.md) for the documentation contract and [the reusable software guide template](docs/software-guide-template.md).
 
 ## Repository taxonomy
 
