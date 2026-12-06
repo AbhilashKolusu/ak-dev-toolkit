@@ -1,0 +1,56 @@
+name: no-ai-attribution
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Block claude/* branches and AI attribution
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          pattern='noreply@anthropic\.com|co-authored-by:.*(claude|anthropic|copilot|cursor|codex|openai)|claude-session:|generated with \[?claude|claude\.ai/code/session'
+          fail=0
+
+          case "$BRANCH" in
+            claude/*) echo "::error::Branch '$BRANCH' uses the forbidden claude/ prefix. Rename it (e.g. feature/...)."; fail=1 ;;
+          esac
+
+          if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            range="$BASE_SHA..$HEAD_SHA"
+          else
+            range="origin/$DEFAULT_BRANCH..$HEAD_SHA"
+          fi
+
+          for c in $(git rev-list "$range"); do
+            if git log -1 --format='%an <%ae>%n%cn <%ce>%n%B' "$c" | grep -iqE "$pattern"; then
+              echo "::error::Commit $c contains AI attribution (Claude author, co-author trailer or session link)."
+              git log -1 --format='%an <%ae>%n%B' "$c" | grep -iE "$pattern" | sed 's/^/    /'
+              fail=1
+            fi
+          done
+
+          if printf '%s\n%s\n' "$PR_TITLE" "$PR_BODY" | grep -iqE "$pattern|🤖 generated"; then
+            echo "::error::PR title/description contains AI attribution. Edit the PR description to remove it."
+            fail=1
+          fi
+
+          [ "$fail" -eq 0 ] && echo "No AI attribution found."
+          exit $fail
